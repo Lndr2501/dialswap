@@ -2,7 +2,7 @@
 
 **Ein Plan, noch keine Erfahrung.** Die Bilder sind am Rechner entstanden, im Auto war noch nichts davon. Armaturenbrett und Kabelwege sind nach Augenmaß gezeichnet.
 
-Der [Film](https://lndr2501.github.io/kuckuck/#einbau) zeigt alles in 78 Sekunden.
+Der [Film](https://lndr2501.github.io/dialswap/#einbau) zeigt alles in 78 Sekunden.
 
 ## Vorher
 

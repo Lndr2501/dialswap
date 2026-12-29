@@ -24,7 +24,7 @@ Drei Quellen passen zusammen: ein US-Schaltplan von 1987, ein [Beitrag bei Peach
 
 ## Uhr
 
-Die Uhr hängt an einem eigenen Kabel mit dauerhaft 12 V. Der Kuckuck braucht es nicht, er holt die Zeit vom GPS. Das Kabel gut isolieren.
+Die Uhr hängt an einem eigenen Kabel mit dauerhaft 12 V. DialSwap braucht es nicht und holt die Zeit vom GPS. Das Kabel gut isolieren.
 
 ## Warnlampen
 

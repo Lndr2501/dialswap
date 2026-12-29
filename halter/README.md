@@ -8,7 +8,7 @@ Stand 29.12.2026. Am Auto ist nichts gemessen oder probiert.
 |---|---|
 | Blender-Modell mit Einbau-Ablauf | [blender/W124-Halter.blend](blender/W124-Halter.blend) |
 | **Bilderstrecke vom Umbau (16 Bilder)** | [bilder/umbau/](bilder/umbau/), Modell dazu [blender/W124-Umbau.blend](blender/W124-Umbau.blend) |
-| **Animierter Film vom ganzen Umbau** (1:18, ohne Ton) | auf der [Webseite](https://lndr2501.github.io/kuckuck/#einbau), in Full HD bei den [Veröffentlichungen](https://github.com/Lndr2501/kuckuck/releases) |
+| **Animierter Film vom ganzen Umbau** (1:18, ohne Ton) | auf der [Webseite](https://lndr2501.github.io/dialswap/#einbau), in Full HD bei den [Veröffentlichungen](https://github.com/Lndr2501/dialswap/releases) |
 | Zum Drucken (PETG) | [druck/](druck/): `halter` 46 g, `ring` 5 g schwarz, `stopfen` 0,5 g schwarz, `passprobe` 10 g, dazu als Vorschlag `technikbox` 9 g und `technikdeckel` 5 g |
 | Alles in einer Datei für Bambu Studio | [druck/W124-Halter_P2S_eSUN-PETG.3mf](druck/W124-Halter_P2S_eSUN-PETG.3mf): alle sechs Teile auf vier Platten, P2S 0,4 mm und eSUN PETG schwarz eingestellt ([Bild](bilder/bambu_studio.png)) |
 | Papierschablone 1:1 | [druck/schablone_1zu1.pdf](druck/schablone_1zu1.pdf) |

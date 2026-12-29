@@ -102,8 +102,8 @@ try {
   // Zifferblatt und Fahrtenbuch
   const tun = (x) => js(`fetch('../api/tun',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(${JSON.stringify(x)})}).then(()=>1)`);
   await send("Emulation.setDeviceMetricsOverride", { width: 393, height: 740, deviceScaleFactor: 2, mobile: true });
-  await klick("#blatt [data-d=zeiger]"); await bis("Zifferblatt gewechselt", "w.einst.blatt==='zeiger'&&document.querySelector('#blatt [data-d=zeiger]').getAttribute('aria-pressed')==='true'");
-  await klick("#blatt [data-d=klassik]"); await bis("und zurück zur Klassik", "w.einst.blatt==='klassik'");
+  await klick("#blatt [data-d=klassik]"); await bis("Zifferblatt gewechselt", "w.einst.blatt==='klassik'&&document.querySelector('#blatt [data-d=klassik]').getAttribute('aria-pressed')==='true'");
+  await klick("#blatt [data-d=zeiger]"); await bis("und zurück zum Zeiger", "w.einst.blatt==='zeiger'");
   await bis("laufende Fahrt steht oben", "document.querySelector('#fahrten li b')?.textContent.endsWith(' km')&&document.querySelector('#fahrten .wo').textContent.includes('noch offen')");
   await klick("#fahrten .wo button"); await bis("Namensfeld offen", "document.activeElement.id==='ortname'");
   await send("Input.insertText", { text: "Zuhause ß" }); await klick("#fahrten form button");

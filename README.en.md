@@ -1,12 +1,12 @@
 ![W124 instrument cluster with the round display to the right of the speedometer](docs/bilder/kopf.jpg)
 
-# Kuckuck
+# DialSwap
 
 **A round trip computer for the Mercedes W124. It sits in the original cluster, where the rev counter and clock used to be.**
 
-[Website with the display running](https://lndr2501.github.io/kuckuck/) (German) · [Deutsch](README.md) · [Contributing](CONTRIBUTING.md#in-english)
+[Website with the display running](https://lndr2501.github.io/dialswap/) (German) · [Deutsch](README.md) · [Contributing](CONTRIBUTING.md#in-english)
 
-*Kuckuck* is German for cuckoo, the bird that lays its egg in someone else's nest. That is what happens here: a round display moves into the right-hand opening and the rest of the cluster stays original. Speedometer, odometer, fuel, oil pressure, coolant and warning lamps keep working as they did in 1987. The old unit goes into a drawer in one piece and fits back at any time.
+Like an engine swap, just for the instrument: the rev counter and clock come out, a round display goes in. The rest of the cluster stays original. Speedometer, odometer, fuel, oil pressure, coolant and warning lamps keep working as they did in 1987. The old unit goes into a drawer in one piece and fits back at any time.
 
 ## Where it stands
 
@@ -50,7 +50,7 @@ The code comments and the detailed docs are in German. Ask in English and you wi
 - **Other W124s**: four-cylinder, diesel, automatic, later years. What differs?
 - **Bluetooth tyre sensors**: the display side is done, the receiver is missing.
 
-Open an [issue](https://github.com/Lndr2501/kuckuck/issues/new/choose) or start a [discussion](https://github.com/Lndr2501/kuckuck/discussions).
+Open an [issue](https://github.com/Lndr2501/dialswap/issues/new/choose) or start a [discussion](https://github.com/Lndr2501/dialswap/discussions).
 
 ## Good to know
 

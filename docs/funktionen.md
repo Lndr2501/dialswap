@@ -1,4 +1,4 @@
-# Was der Kuckuck zeigt und wann
+# Was DialSwap zeigt und wann
 
 Zu bedienen gibt es nichts. Die Ansicht folgt der Fahrt.
 
@@ -24,6 +24,8 @@ Der Drehzahlring bleibt auf Übersicht, Sport und Reise stehen, denn das Display
 | Zeiger | Nadel wie der originale Drehzahlmesser, Gang in der Nabe, kleine Zeigeruhr, außen, Öl | innen, Batterie |
 | Balken | 30 Segmente, Gang, GPS-Tempo, Uhr, innen, außen, Öl | Batterie |
 | Ruhe | Uhr, Gang, außen, eine Zeile nur bei Störung oder kaltem Öl | den Rest |
+
+Ab Werk läuft Zeiger, Weiß auf Schwarz wie der originale Tacho. Umstellen geht am Handy.
 
 Dazu fünf Farbwelten, für Tag und Nacht getrennt wählbar. Umgeschaltet wird nach dem Sonnenstand, den das Display aus Ort und Uhrzeit rechnet.
 

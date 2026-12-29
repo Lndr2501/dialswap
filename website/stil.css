@@ -65,7 +65,7 @@ nav a:hover { color: var(--nacht-text); }
 .cockpit { --seite: 8%; mask: linear-gradient(90deg, transparent .4%, #000 var(--seite) calc(100% - var(--seite)), transparent 99.6%), linear-gradient(#000 93%, transparent); mask-composite: intersect; }
 @media (min-width: 1500px) { .cockpit { --seite: 10%; } }
 .nadel { position: absolute; left: 39.583%; top: 27.522%; width: 20.833%; height: auto; }
-.rund { position: absolute; left: 65.749%; top: 35.376%; width: 16.159%; aspect-ratio: 1; border-radius: 50%; background: #201511; object-fit: cover; }
+.rund { position: absolute; left: 65.749%; top: 35.376%; width: 16.159%; aspect-ratio: 1; border-radius: 50%; background: #080808; object-fit: cover; }
 
 .regie { display: grid; grid-template-columns: auto auto 1fr; align-items: center; gap: 16px 24px; padding: 8px var(--rand) 40px; }
 .regie p { font-size: 16px; line-height: 24px; color: var(--nacht-neben); max-width: 64ch; justify-self: end; }

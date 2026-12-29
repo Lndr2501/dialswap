@@ -35,11 +35,11 @@ hole = "/fahrten.csv"
 enthaelt = "1;25.12.2026;14:20;"
 [[schritt]]
 hole = "/b"
-schicke = "blatt zeiger"
+schicke = "blatt balken"
 enthaelt = "200 OK"
 [[schritt]]
 hole = "/w"
-enthaelt = '"blatt":"zeiger"'
+enthaelt = '"blatt":"balken"'
 [[schritt]]
 hole = "/b"
 schicke = "fahrten loeschen"

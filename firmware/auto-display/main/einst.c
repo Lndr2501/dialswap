@@ -16,7 +16,7 @@ Merk merk;
 
 static void vorgabe(void) {
   einst = (Einst){
-      .tag = 0, .nacht = 2, .seite = S_AUTO, .hell = 100, .buch = 1, .autos = 0xFF, .blitz = 5600, .tempo = 140,
+      .tag = 1, .nacht = 2, .blatt = BL_ZEIGER, .seite = S_AUTO, .hell = 100, .buch = 1, .autos = 0xFF, .blitz = 5600, .tempo = 140,
       // Übersetzungen und Reifenumfang sind angenommen. Zeigt die Ganganzeige
       // im Auto nichts, hier die echten Werte eintragen (Befehl `getriebe`).
       .ue = {3.86, 2.18, 1.38, 1, 0.8}, .achse = 3.07, .umfang = 1.96, .tank_l = 70, .liter_100 = 0};

@@ -5,7 +5,7 @@ Du musst nicht programmieren können. Ein Foto von der Rückseite deines Kombis 
 ## Du hast einen W124
 
 1. Schau in die [offenen Punkte](README.md#was-noch-fehlt).
-2. Schreib ein [Issue](https://github.com/Lndr2501/kuckuck/issues/new/choose) mit Baujahr, Motor und dem, was du gesehen oder gemessen hast.
+2. Schreib ein [Issue](https://github.com/Lndr2501/dialswap/issues/new/choose) mit Baujahr, Motor und dem, was du gesehen oder gemessen hast.
 3. Schreib dazu, wie sicher du bist: selbst gemessen, abgelesen oder gehört.
 
 Bitte schneide Kennzeichen, Fahrgestellnummer und Kilometerstand aus Fotos raus, wenn du sie nicht zeigen willst. Alles hier ist öffentlich.
@@ -35,4 +35,4 @@ Alle Maße stehen oben in [halter/halter.py](halter/halter.py). Trag deine ein, 
 
 ## In English
 
-You do not need to write code. Measurements and photos of the back of your cluster help most right now. Open an [issue](https://github.com/Lndr2501/kuckuck/issues/new/choose) with year, engine and what you saw or measured, and say how sure you are. For code, set up the [test bench](emulator/README.md), run the scenarios above, add one for new behaviour and open a pull request. Two rules are fixed: the driver never operates anything while driving, and everything must work without a phone.
+You do not need to write code. Measurements and photos of the back of your cluster help most right now. Open an [issue](https://github.com/Lndr2501/dialswap/issues/new/choose) with year, engine and what you saw or measured, and say how sure you are. For code, set up the [test bench](emulator/README.md), run the scenarios above, add one for new behaviour and open a pull request. Two rules are fixed: the driver never operates anything while driving, and everything must work without a phone.

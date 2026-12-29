@@ -3,16 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Kuckuck – runder Bordcomputer für den W124</title>
-<meta name="description" content="Kuckuck ersetzt Drehzahlmesser und Uhr im Mercedes W124 durch ein rundes Display. Tacho und Kilometerzähler bleiben original. Offener Bauplan mit Firmware, 3D-Modellen und virtuellem Prüfstand.">
+<title>DialSwap – runder Bordcomputer für den W124</title>
+<meta name="description" content="DialSwap ersetzt Drehzahlmesser und Uhr im Mercedes W124 durch ein rundes Display. Tacho und Kilometerzähler bleiben original. Offener Bauplan mit Firmware, 3D-Modellen und virtuellem Prüfstand.">
 <meta name="theme-color" content="#222428">
 <meta property="og:type" content="website">
-<meta property="og:title" content="Kuckuck – runder Bordcomputer für den W124">
+<meta property="og:title" content="DialSwap – runder Bordcomputer für den W124">
 <meta property="og:description" content="Ein rundes Display im Original-Kombi. Offener Bauplan, Firmware und 3D-Modelle.">
-<meta property="og:url" content="https://lndr2501.github.io/kuckuck/">
-<meta property="og:image" content="https://lndr2501.github.io/kuckuck/bilder/vorschau.jpg">
+<meta property="og:url" content="https://lndr2501.github.io/dialswap/">
+<meta property="og:image" content="https://lndr2501.github.io/dialswap/bilder/vorschau.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<link rel="canonical" href="https://lndr2501.github.io/kuckuck/">
+<link rel="canonical" href="https://lndr2501.github.io/dialswap/">
 <link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
 <link rel="preload" href="schrift/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="stylesheet" href="stil.css">
@@ -21,9 +21,9 @@
 <a class="sprung" href="#inhalt">Zum Inhalt</a>
 
 <header class="kopf">
-  <a class="marke" href="#oben" aria-label="Kuckuck, nach oben">
+  <a class="marke" href="#oben" aria-label="DialSwap, nach oben">
     <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5.6 18.4a9 9 0 1 1 12.8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 12 7.4 8.6" stroke="#ff9420" stroke-width="2.5" stroke-linecap="round"/></svg>
-    Kuckuck
+    DialSwap
   </a>
   <nav aria-label="Seite">
     <a href="#anzeige">Anzeige</a>
@@ -31,28 +31,28 @@
     <a href="#nachbauen">Nachbauen</a>
     <a href="#mitmachen">Mitmachen</a>
   </nav>
-  <a class="knopf klein" href="https://github.com/Lndr2501/kuckuck">GitHub</a>
+  <a class="knopf klein" href="https://github.com/Lndr2501/dialswap">GitHub</a>
 </header>
 
 <main>
 <section class="held" id="oben">
   <div class="heldtext">
     <h1>Aus Drehzahlmesser und Uhr wird ein Bordcomputer</h1>
-    <p>Kuckuck setzt ein rundes Display in das Original-Kombi vom Mercedes W124. Tacho und Kilometerzähler bleiben, wo sie sind.</p>
+    <p>DialSwap setzt ein rundes Display in das Original-Kombi vom Mercedes W124. Tacho und Kilometerzähler bleiben, wo sie sind.</p>
     <div class="knoepfe">
       <a class="knopf hell" href="#nachbauen">Nachbauen</a>
-      <a class="knopf" href="https://github.com/Lndr2501/kuckuck">Code und Modelle</a>
+      <a class="knopf" href="https://github.com/Lndr2501/dialswap">Code und Modelle</a>
     </div>
   </div>
   <div class="kombi" id="kombi">
     <img class="cockpit" src="bilder/kombi.webp" srcset="bilder/kombi-klein.webp 1400w, bilder/kombi.webp 2400w" sizes="(max-width: 760px) 190vw, (max-width: 1500px) 100vw, 1500px" width="2400" height="930" alt="Kombiinstrument eines W124 in der Dämmerung, rechts neben dem Tacho das runde Display" fetchpriority="high">
     <img class="nadel" id="nadel" src="bilder/nadel.webp" width="500" height="500" alt="">
-    <video class="rund" id="film" muted loop playsinline preload="auto" poster="bilder/blatt_klassik.webp" src="film/klassik.mp4" aria-label="Aufnahme vom Display während einer Probefahrt"></video>
+    <video class="rund" id="film" muted loop playsinline preload="auto" poster="bilder/zeiger.webp" src="film/zeiger.mp4" aria-label="Aufnahme vom Display während einer Probefahrt"></video>
   </div>
   <div class="regie">
     <div class="wahl" role="group" aria-label="Zifferblatt">
-      <button type="button" data-blatt="klassik" aria-pressed="true">Klassik</button>
-      <button type="button" data-blatt="zeiger" aria-pressed="false">Zeiger</button>
+      <button type="button" data-blatt="zeiger" aria-pressed="true">Zeiger</button>
+      <button type="button" data-blatt="klassik" aria-pressed="false">Klassik</button>
       <button type="button" data-blatt="balken" aria-pressed="false">Balken</button>
       <button type="button" data-blatt="ruhe" aria-pressed="false">Ruhe</button>
     </div>
@@ -87,15 +87,15 @@
   </div>
   <div class="ansichten">
     <figure class="gross">
-      <img src="bilder/kurve_sport.webp" width="480" height="480" loading="lazy" alt="Sport-Ansicht mit G-Kraft, Gang und Tempo">
+      <img src="bilder/zeiger-sport.webp" width="480" height="480" loading="lazy" alt="Sport-Ansicht nach dem Beschleunigen: 0 auf 100 in 8,4 Sekunden">
       <figcaption><h3>Sport</h3><p>Kommt bei kräftigem Gas, harter Bremse oder schneller Kurve. Misst 0 auf 100, 80 auf 120 und den Bremsweg, ohne dass du etwas startest.</p></figcaption>
     </figure>
     <figure>
-      <img src="bilder/blatt_klassik.webp" width="480" height="480" loading="lazy" alt="Übersicht mit Drehzahlring, Gang, Uhr, Temperaturen und Batterie">
-      <figcaption><h3>Übersicht</h3><p>Drehzahl, Gang, Uhr, innen, außen, Öl und Batterie. Der Gang wird aus Drehzahl und Tempo gerechnet.</p></figcaption>
+      <img src="bilder/zeiger.webp" width="480" height="480" loading="lazy" alt="Übersicht mit Drehzahlnadel, Gang, Uhr, Außen- und Öltemperatur">
+      <figcaption><h3>Übersicht</h3><p>Drehzahl, Gang, Uhr, außen und Öl. Der Gang wird aus Drehzahl und Tempo gerechnet. Klassik zeigt dazu innen und Batterie.</p></figcaption>
     </figure>
     <figure>
-      <img src="bilder/reise.webp" width="480" height="480" loading="lazy" alt="Reise-Ansicht mit großem Tempo, Schnitt und Reichweite">
+      <img src="bilder/zeiger-reise.webp" width="480" height="480" loading="lazy" alt="Reise-Ansicht mit großem Tempo, Schnitt und Reichweite">
       <figcaption><h3>Reise</h3><p>Nach fünf Sekunden über 95 km/h. Tempo groß, dazu Schnitt und Reichweite.</p></figcaption>
     </figure>
   </div>
@@ -137,7 +137,7 @@
   <img class="tausch" src="bilder/teile-05.webp" width="1291" height="537" loading="lazy" alt="Links die originale Einheit mit Drehzahlmesser und Uhr, rechts der gedruckte Halter mit Display">
   <figure class="umbau">
     <video controls playsinline preload="none" poster="bilder/umbau.webp" width="1280" height="720" src="film/umbau.mp4"></video>
-    <figcaption>Der ganze Umbau als Animation, 1:18 Minuten, ohne Ton. Cockpit und Kabelwege sind nach Augenmaß gebaut.</figcaption>
+    <figcaption>Der ganze Umbau als Animation, 1:18 Minuten, ohne Ton. Cockpit und Kabelwege sind nach Augenmaß gebaut, auf dem Display ist das Zifferblatt Klassik zu sehen.</figcaption>
   </figure>
 </section>
 
@@ -177,9 +177,9 @@
       </tbody>
     </table>
     <ul class="wege">
-      <li><a href="https://github.com/Lndr2501/kuckuck/tree/main/emulator">Ohne Hardware anfangen<span>Der Prüfstand führt die Firmware samt fahrendem W124 am Rechner aus</span></a></li>
-      <li><a href="https://github.com/Lndr2501/kuckuck/tree/main/halter">3D-Modelle laden<span>STL, STEP, Blender und eine fertige Datei für Bambu Studio</span></a></li>
-      <li><a href="https://github.com/Lndr2501/kuckuck/blob/main/docs/einbau.md">Einbau lesen<span>Schritte, Stecker und was du vorher messen musst</span></a></li>
+      <li><a href="https://github.com/Lndr2501/dialswap/tree/main/emulator">Ohne Hardware anfangen<span>Der Prüfstand führt die Firmware samt fahrendem W124 am Rechner aus</span></a></li>
+      <li><a href="https://github.com/Lndr2501/dialswap/tree/main/halter">3D-Modelle laden<span>STL, STEP, Blender und eine fertige Datei für Bambu Studio</span></a></li>
+      <li><a href="https://github.com/Lndr2501/dialswap/blob/main/docs/einbau.md">Einbau lesen<span>Schritte, Stecker und was du vorher messen musst</span></a></li>
     </ul>
   </div>
 </section>
@@ -189,8 +189,8 @@
     <h2 id="mit-titel">Hast du einen W124 offen?</h2>
     <p>Dann weißt du vielleicht schon, was hier noch fehlt. Programmieren musst du dafür nicht, ein Foto oder ein Maß reicht. Deutsch und Englisch sind beide gut.</p>
     <div class="knoepfe">
-      <a class="knopf dunkel" href="https://github.com/Lndr2501/kuckuck/issues/new/choose">Etwas beitragen</a>
-      <a class="knopf" href="https://github.com/Lndr2501/kuckuck/discussions">Fragen und mitreden</a>
+      <a class="knopf dunkel" href="https://github.com/Lndr2501/dialswap/issues/new/choose">Etwas beitragen</a>
+      <a class="knopf" href="https://github.com/Lndr2501/dialswap/discussions">Fragen und mitreden</a>
     </div>
   </div>
   <ol>
@@ -206,12 +206,12 @@
 
 <footer>
   <div>
-    <p class="name">Warum Kuckuck?</p>
-    <p>Der Kuckuck legt sein Ei ins fremde Nest. Hier zieht ein fremdes Display ins Original-Kombi ein, und zwar genau dort, wo vorher die Uhr war.</p>
+    <p class="name">Warum DialSwap?</p>
+    <p>Beim Engine Swap kommt ein anderer Motor ins Auto. Hier ist es nur das Instrument: altes Zifferblatt raus, neues rein, und der Rest vom Kombi arbeitet weiter wie 1987.</p>
   </div>
   <div>
     <p>Hobbyprojekt, unabhängig von Mercedes-Benz. Das Tempo im Display kommt vom GPS und ersetzt den Tacho nicht. Nachbau auf eigene Verantwortung.</p>
-    <p><a href="https://github.com/Lndr2501/kuckuck">GitHub</a> <a href="https://github.com/Lndr2501/kuckuck/blob/main/README.en.md">English</a> <a href="https://github.com/Lndr2501/kuckuck/blob/main/LICENSE">MIT-Lizenz</a></p>
+    <p><a href="https://github.com/Lndr2501/dialswap">GitHub</a> <a href="https://github.com/Lndr2501/dialswap/blob/main/README.en.md">English</a> <a href="https://github.com/Lndr2501/dialswap/blob/main/LICENSE">MIT-Lizenz</a></p>
   </div>
 </footer>
 <script src="seite.js"></script>

@@ -1,12 +1,12 @@
 ![Kombiinstrument eines W124 mit dem runden Display rechts neben dem Tacho](docs/bilder/kopf.jpg)
 
-# Kuckuck
+# DialSwap
 
 **Ein runder Bordcomputer für den Mercedes W124. Er sitzt im Original-Kombi, dort, wo sonst Drehzahlmesser und Uhr sind.**
 
-[Webseite mit laufendem Display](https://lndr2501.github.io/kuckuck/) · [Read this in English](README.en.md) · [Mitmachen](CONTRIBUTING.md)
+[Webseite mit laufendem Display](https://lndr2501.github.io/dialswap/) · [Read this in English](README.en.md) · [Mitmachen](CONTRIBUTING.md)
 
-Der Kuckuck legt sein Ei ins fremde Nest. Genau das passiert hier: Ein rundes Display zieht in die rechte Öffnung ein, der Rest vom Kombi bleibt original. Tacho, Kilometerzähler, Tank, Öldruck, Wasser und Kontrollleuchten arbeiten weiter wie 1987. Die alte Einheit kommt am Stück in die Schublade und passt jederzeit wieder rein.
+Wie ein Engine Swap, nur mit dem Instrument: Drehzahlmesser und Uhr raus, rundes Display rein. Der Rest vom Kombi bleibt original. Tacho, Kilometerzähler, Tank, Öldruck, Wasser und Kontrollleuchten arbeiten weiter wie 1987. Die alte Einheit kommt am Stück in die Schublade und passt jederzeit wieder rein.
 
 ## Wie weit es ist
 
@@ -77,7 +77,7 @@ Bei diesen Punkten hilft jede Antwort, auch ohne Programmieren:
 - **Andere W124.** Vierzylinder, Diesel, Automatik, spätere Baujahre: Was ist anders?
 - **Reifensensoren über Bluetooth.** Die Anzeige ist fertig, der Empfang fehlt.
 
-Schreib einfach ein [Issue](https://github.com/Lndr2501/kuckuck/issues/new/choose) oder komm in die [Diskussionen](https://github.com/Lndr2501/kuckuck/discussions). Deutsch und Englisch sind beide gut.
+Schreib einfach ein [Issue](https://github.com/Lndr2501/dialswap/issues/new/choose) oder komm in die [Diskussionen](https://github.com/Lndr2501/dialswap/discussions). Deutsch und Englisch sind beide gut.
 
 ## Was wo liegt
 
