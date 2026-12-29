@@ -9,6 +9,7 @@
 #include "anzeige.h"
 #include "driver/uart.h"
 #include "einst.h"
+#include "esp_heap_caps.h"
 #include "esp_lcd_panel_rgb.h"
 #include "esp_timer.h"
 #include "fahrt.h"
@@ -34,6 +35,9 @@ static uint32_t gesendet, kaputt, bilder;
 static uint32_t uhr_ms(void) { return esp_timer_get_time() / 1000; }
 static float sekunden(void) { return esp_timer_get_time() / 1e6f; }
 
+// Falsch auch bei nan. Die Prüfsumme fängt nicht jeden Fehler auf dem Kabel.
+static bool in(double x, double min, double max) { return x >= min && x <= max; }
+
 // ---------- Zeilen von der Sensorbox: INHALT*PRÜFSUMME ----------
 static void zeile(char *z) {
   char *s = strrchr(z, '*');
@@ -47,9 +51,10 @@ static void zeile(char *z) {
   kabel_um = t;
   float x;
   int i;
-  if (sscanf(z, "R,%f", &x) == 1) ein.rpm = x;
-  else if (sscanf(z, "U,%f", &x) == 1) ein.volt = x;
+  if (sscanf(z, "R,%f", &x) == 1) { if (in(x, 0, 12000)) ein.rpm = x; }
+  else if (sscanf(z, "U,%f", &x) == 1) { if (in(x, 0, 30)) ein.volt = x; }
   else if (sscanf(z, "T,%d,%f", &i, &x) == 2 && i >= 0 && i < 3) {
+    if (!in(x, -60, 200)) return;
     ein.temp[i] = x;
     ein.temp_ok[i] = true;
     temp_um[i] = t;
@@ -60,8 +65,10 @@ static void zeile(char *z) {
     long long utc;
     double la, lo;
     if (sscanf(z, "G,%d,%d,%f,%f,%f,%lld,%lf,%lf", &fix, &sats, &v, &k, &h, &utc, &la, &lo) != 8) return;
+    if (!in(sats, 0, 255) || !in(v, 0, 11000) || !in(k, -3600, 3600) || !in(h, -5000, 100000) || !in(la, -90, 90) || !in(lo, -180, 180)) return;
     ein.sats = sats;
-    if (utc) {
+    // 2026 bis 2099: Mehr kann auch der Uhrenbaustein nicht.
+    if (utc > 1767225600 && utc < 4070908800) {
       static int64_t gestellt;
       if (llabs(utc - gestellt) > 3600) { uhr_stelle(utc); gestellt = utc; }
       utc_da = utc; utc_um = t;
@@ -71,7 +78,7 @@ static void zeile(char *z) {
     gps_um = t;
     ein.gps_v = v * 0.036f;
     // Im Stand rät das GPS die Richtung nur: die letzte behalten.
-    if (ein.gps_v > 3) ein.kurs = k / 10;
+    if (ein.gps_v > 3) ein.kurs = fmodf(k / 10 + 360, 360);
     ein.hoehe += (h / 10 - ein.hoehe) * (ein.hoehe ? 0.1f : 1);
     ein.lat = la; ein.lon = lo;
   }
@@ -203,9 +210,10 @@ static void rechne(void *x) {
     if (l != licht_war && bilder) anzeige_licht(licht_war = l);
     if (i % 25 == 0) {
       static uint32_t b;
-      printf("WERTE v=%.1f gps=%.1f rpm=%.0f gang=%d laengs=%.3f quer=%.3f steig=%.1f volt=%.2f innen=%.1f aussen=%.1f oel=%.1f kurs=%.0f hoehe=%.0f km=%.3f bps=%lu kaputt=%lu seite=%d tag=%d nacht=%d licht=%d\n",
+      printf("WERTE v=%.1f gps=%.1f rpm=%.0f gang=%d laengs=%.3f quer=%.3f steig=%.1f volt=%.2f innen=%.1f aussen=%.1f oel=%.1f kurs=%.0f hoehe=%.0f km=%.3f bps=%lu kaputt=%lu seite=%d tag=%d nacht=%d licht=%d frei=%u stapel=%u\n",
              a.v, e.gps_ok ? e.gps_v : -1, e.rpm, a.gang, a.laengs, a.quer, a.steig * 100, e.volt, e.temp[INNEN], e.temp[AUSSEN], e.temp[OEL], e.kurs, e.hoehe, merk.km,
-             (unsigned long)(bilder - b) * 2, (unsigned long)kaputt, einst.seite, einst.tag, einst.nacht, l);
+             (unsigned long)(bilder - b) * 2, (unsigned long)kaputt, einst.seite, einst.tag, einst.nacht, l,
+             (unsigned)(heap_caps_get_free_size(MALLOC_CAP_INTERNAL) / 1024), (unsigned)uxTaskGetStackHighWaterMark(NULL));
       b = bilder;
     }
     vTaskDelayUntil(&takt, pdMS_TO_TICKS(TAKT_MS));

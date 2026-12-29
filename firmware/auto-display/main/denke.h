@@ -66,7 +66,7 @@ typedef struct {
 typedef struct {
   char id[8];
   bool rot;
-  char was[32], wert[16], hilfe[32];
+  char was[40], wert[16], hilfe[32];
 } Warnung;
 
 typedef struct {
@@ -86,7 +86,7 @@ typedef struct {
   Warnung warn;            // läuft gerade als Vollbild
   float warn_t;
   int offen;               // 0 nichts, 1 Hinweis, 2 rot
-  char offen_was[32];
+  char offen_was[40];
   float grad[3];           // ganze Grad, zappeln nicht
   int seite;
   bool nacht;

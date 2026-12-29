@@ -147,7 +147,7 @@ static int warnungen(const Ein *e, const Aus *a, float dt, Warnung *w) {
   int n = 0;
   char b[12];
 #define W(i, r, x, h, ...) do { Warnung *q = &w[n++]; snprintf(q->id, 8, "%s", i); q->rot = r; \
-    snprintf(q->was, 32, "%s", x); snprintf(q->hilfe, 32, "%s", h); snprintf(q->wert, 16, __VA_ARGS__); } while (0)
+    snprintf(q->was, sizeof q->was, "%s", x); snprintf(q->hilfe, 32, "%s", h); snprintf(q->wert, 16, __VA_ARGS__); } while (0)
   for (int i = 0; i < 4; i++) if (e->reifen_ok[i] && e->druck[i] < 1.9f) {
     char id[8];
     snprintf(id, sizeof id, "reif%d", i);
@@ -165,9 +165,9 @@ static int warnungen(const Ein *e, const Aus *a, float dt, Warnung *w) {
     W("tempo", false, "Zu schnell", h, "%.0f km/h", a->v);
   }
   for (int i = 0; i < 3; i++) if (einst.heft[i].name[0] && !einst.heft[i].termin[0] && einst.heft[i].km <= 0) {
-    char id[8], t[32];
+    char id[8], t[40];
     snprintf(id, sizeof id, "heft%d", i);
-    snprintf(t, sizeof t, "%.23s fällig", einst.heft[i].name);
+    snprintf(t, sizeof t, "%s fällig", einst.heft[i].name);
     W(id, false, t, "Termin machen", "jetzt");
   }
 #undef W

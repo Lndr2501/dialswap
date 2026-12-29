@@ -26,6 +26,7 @@
 !/tests/pruefstand.mjs
 !/tests/fahrt/
 !/tests/nachfahren/
+!/tests/muell/
 
 /tools/*
 !/tools/film_emulator.py

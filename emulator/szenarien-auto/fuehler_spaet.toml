@@ -1,0 +1,20 @@
+name = "Fühlerleitung beim Einschalten gestört: Die Box sucht später noch einmal"
+[[schritt]]
+setze = "sensor.innen"
+eingabe = "kurzschluss"
+[[schritt]]
+laufe = 5000
+[[schritt]]
+setze = "sensor.innen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 16000
+[[schritt]]
+stimmt = "innen"
+toleranz = 1.5
+[[schritt]]
+stimmt = "aussen"
+toleranz = 1.5
+[[schritt]]
+stimmt = "oel"
+toleranz = 1.5

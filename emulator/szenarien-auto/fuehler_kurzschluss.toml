@@ -1,0 +1,28 @@
+name = "Kurzschluss an der Fühlerleitung: Danach sind alle Temperaturen wieder da"
+[[schritt]]
+laufe = 9000
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "kurzschluss"
+[[schritt]]
+laufe = 18000
+[[schritt]]
+handy = "seite temp"
+[[schritt]]
+laufe = 500
+[[schritt]]
+bild = "../lauf/auto/kurzschluss.png"
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 16000
+[[schritt]]
+stimmt = "innen"
+toleranz = 1.5
+[[schritt]]
+stimmt = "aussen"
+toleranz = 1.5
+[[schritt]]
+stimmt = "oel"
+toleranz = 1.5

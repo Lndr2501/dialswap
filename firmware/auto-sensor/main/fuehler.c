@@ -46,21 +46,38 @@ static void suche(onewire_bus_handle_t bus) {
   onewire_del_device_iter(it);
 }
 
-static void aufgabe(void *x) {
+static onewire_bus_handle_t neuer_bus(void) {
   onewire_bus_handle_t bus;
   onewire_bus_config_t bc = {.bus_gpio_num = PIN_EINWIRE};
   onewire_bus_rmt_config_t rc = {.max_rx_bytes = 10};
   ESP_ERROR_CHECK(onewire_new_bus_rmt(&bc, &rc, &bus));
+  return bus;
+}
+
+static void aufgabe(void *x) {
+  onewire_bus_handle_t bus = neuer_bus();
   suche(bus);
   for (;;) {
     bool fehlt = false;
     // Alle messen zugleich (0xCC = alle, 0x44 = messen).
-    if (onewire_bus_reset(bus) == ESP_OK) onewire_bus_write_bytes(bus, (uint8_t[]){0xCC, 0x44}, 2);
+    esp_err_t r = onewire_bus_reset(bus);
+    if (r == ESP_OK) onewire_bus_write_bytes(bus, (uint8_t[]){0xCC, 0x44}, 2);
+    else if (r != ESP_ERR_NOT_FOUND) {
+      // Kurzschluss auf der Leitung: Danach hängt der Empfänger der Bibliothek fest, bis man ihn neu anlegt.
+      printf("FUEHLER Leitung gestoert\n");
+      for (int i = 0; i < PLAETZE; i++) if (geraet[i]) {
+        sende("T,%d,-", i);
+        ds18b20_del_device(geraet[i]);
+        geraet[i] = NULL;
+      }
+      onewire_bus_del(bus);
+      bus = neuer_bus();
+    }
     vTaskDelay(pdMS_TO_TICKS(800));
     for (int i = 0; i < PLAETZE; i++) {
       float t;
       if (!geraet[i]) {
-        fehlt |= adresse[i] != 0;
+        fehlt = true;  // auch ein leerer Platz: Die erste Suche kann gestört gewesen sein
       } else if (ds18b20_get_temperature(geraet[i], &t) == ESP_OK) {
         // Genau 85 meldet ein Fühler, der kurz keinen Strom hatte und noch nicht gemessen hat.
         static float war[PLAETZE];

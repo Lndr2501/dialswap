@@ -20,8 +20,9 @@ static const Design *D;
 
 // Zahlen deutsch: 1.234,5. Vier Puffer, damit mehrere in eine Zeile passen.
 static const char *Z(double v, int stellen) {
-  static char puffer[4][20];
+  static char puffer[4][32];
   static int i;
+  v = LV_CLAMP(-9999999, v, 9999999);
   char roh[20], *b = puffer[i = (i + 1) % 4], *z = b;
   snprintf(roh, sizeof roh, "%.*f", stellen, fabs(v));
   int vor = strcspn(roh, ".");

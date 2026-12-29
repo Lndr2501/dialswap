@@ -75,6 +75,21 @@ static bool ganz(const char *w, int min, int max, int *z) {
   *z = v;
   return true;
 }
+// Kommazahl in Grenzen. Nimmt weder Buchstaben noch „nan“ oder „inf“.
+static bool komma(const char *w, double min, double max, double *z) {
+  char *ende;
+  double v = strtod(w, &ende);
+  if (ende == w || *ende || !(v >= min && v <= max)) return false;
+  *z = v;
+  return true;
+}
+// Kürzt auf den Platz, aber nie mitten in einem Umlaut.
+static void text(char *z, const char *q, size_t platz) {
+  size_t n = strlen(q);
+  if (n >= platz) for (n = platz - 1; n && (q[n] & 0xC0) == 0x80; n--) {}
+  memcpy(z, q, n);
+  z[n] = 0;
+}
 // Teilt an `|`; fehlende Felder sind leer.
 static void felder(char *z, char **f, int n) {
   for (int i = 0; i < n; i++) {
@@ -90,10 +105,12 @@ bool einst_befehl(char *z, Ein *e, Aus *a) {
   char *f[4];
   int i;
   float x, y;
+  double d, d2, d3;
 #define IST(b) (!strcmp(z, b))
   // Was Bluetooth liefern wird
   if (IST("reifen")) {
     if (sscanf(w, "%d %f %f", &i, &x, &y) != 3 || i < 0 || i > 3) return false;
+    if (!(x >= 0 && x <= 9 && y >= -60 && y <= 200)) return false;
     e->druck[i] = x; e->rtemp[i] = y; e->reifen_ok[i] = true;
     return true;
   }
@@ -105,8 +122,8 @@ bool einst_befehl(char *z, Ein *e, Aus *a) {
   else if (IST("buch")) { if (!ganz(w, 0, 1, &i)) return false; einst.buch = i; }
   else if (IST("ort")) {  // ort Zuhause|48.1|11.5, ohne Namen: löschen
     felder(w, f, 3);
-    if (!f[1][0] || !f[2][0]) return false;
-    return fahrt_ort_setze(f[0], atof(f[1]), atof(f[2]));
+    if (!komma(f[1], -90, 90, &d) || !komma(f[2], -180, 180, &d2)) return false;
+    return fahrt_ort_setze(f[0], d, d2);
   } else if (IST("fahrten")) { if (strcmp(w, "loeschen")) return false; fahrt_loesche(); }
   else if (IST("blitz")) { if (!ganz(w, 2500, 6500, &i)) return false; einst.blitz = i; }
   else if (IST("tempo")) { if (!ganz(w, 30, 250, &i)) return false; einst.tempo = i; }
@@ -117,24 +134,26 @@ bool einst_befehl(char *z, Ein *e, Aus *a) {
     if (sscanf(w, "%11s %d", n, &an) != 2 || (i = suche(n, SEITE, S_ZAHL)) < 0) return false;
     einst.autos = an ? einst.autos | 1 << i : einst.autos & ~(1 << i);
   } else if (IST("tanken")) {  // vollgetankte Liter
-    if ((x = atof(w)) < 1 || x > 100) return false;
-    if (merk.km > 50) einst.liter_100 = x / merk.km * 100;
+    if (!komma(w, 1, 100, &d)) return false;
+    if (merk.km > 50) einst.liter_100 = d / merk.km * 100;
     merk.km = merk.zeit = 0;
   } else if (IST("fahrt")) {  // fahrt KM|SEKUNDEN|LITER_100
     felder(w, f, 3);
-    merk.km = atof(f[0]); merk.zeit = atof(f[1]); einst.liter_100 = atof(f[2]);
+    if (!komma(f[0], 0, 99999, &d) || !komma(f[1], 0, 1e8, &d2) || !komma(f[2], 0, 99, &d3)) return false;
+    merk.km = d; merk.zeit = d2; einst.liter_100 = d3;
   } else if (IST("werkstatt")) {  // werkstatt 0|Ölwechsel|km|1850 oder 1|Hauptuntersuchung|am|Mai 2027
     felder(w, f, 4);
-    if (!ganz(f[0], 0, 2, &i)) return false;
+    bool km = !strcmp(f[2], "km");
+    if (!ganz(f[0], 0, 2, &i) || (km && !komma(f[3], -99999, 999999, &d))) return false;
     Termin *t = &einst.heft[i];
     *t = (Termin){0};
-    snprintf(t->name, sizeof t->name, "%s", f[1]);
-    if (!strcmp(f[2], "km")) t->km = atof(f[3]);
-    else snprintf(t->termin, sizeof t->termin, "%s", f[3]);
+    text(t->name, f[1], sizeof t->name);
+    if (km) t->km = d;
+    else text(t->termin, f[3], sizeof t->termin);
   } else if (IST("getriebe")) {  // fünf Gänge, Achse, Reifenumfang in m
     float g[7];
     if (sscanf(w, "%f %f %f %f %f %f %f", g, g + 1, g + 2, g + 3, g + 4, g + 5, g + 6) != 7) return false;
-    for (i = 0; i < 7; i++) if (g[i] < 0.3f || g[i] > 9) return false;
+    for (i = 0; i < 7; i++) if (!(g[i] >= 0.3f && g[i] <= 9)) return false;
     memcpy(einst.ue, g, sizeof einst.ue);
     einst.achse = g[5]; einst.umfang = g[6];
   } else if (IST("wlan")) {  // gilt nach dem nächsten Einschalten

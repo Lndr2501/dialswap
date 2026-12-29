@@ -30,6 +30,9 @@ static int64_t tage(int j, int m, int d) {
 // G,Fix,Satelliten,Tempo cm/s,Kurs 0,1°,Höhe dm,Zeit UTC s,Breite,Länge
 static void melde(int fix, int sats, float cms, float kurs, float hoehe, int64_t utc, double lat, double lon) {
   static int war = -1;
+  // Prüfsumme gut, Inhalt Unsinn (auch nan): lieber kein Empfang als ein falscher Wert.
+  if (!(cms >= 0 && cms < 11000 && fabsf(kurs) <= 360 && fabsf(hoehe) < 10000 && fabs(lat) <= 90 && fabs(lon) <= 180)) fix = 0;
+  if (sats < 0 || sats > 255) sats = 0;
   if (fix != war) printf("GPS %s, %d Satelliten\n", fix ? "hat Empfang" : "sucht", sats);
   war = fix;
   if (fix) sende("G,1,%d,%.0f,%.0f,%.0f,%lld,%.5f,%.5f", sats, cms, kurs * 10, hoehe * 10, utc, lat, lon);
