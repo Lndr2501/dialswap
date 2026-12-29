@@ -357,6 +357,9 @@ impl Chip {
 
     fn sende(&mut self, zeit: u64, p: Payload) -> Erg<()> {
         self.ungelesen = !matches!(p, Payload::TimeGrant(_));
+        // Nach dem Reset-Befehl gilt schon die neue Uhr, uhr_ns ist noch die alte. Ein Impuls mit
+        // alter Zeit läge weit in der Zukunft und hielte alle weiteren an diesem Pin auf.
+        let zeit = if self.erwarteter_neustart { 0 } else { zeit };
         self.leitung.get_mut().write_all(&rahmen(zeit, p)).map_err(|e| self.tot(e.to_string()))
     }
 
