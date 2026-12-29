@@ -72,7 +72,8 @@ static void nmea(char *z) {
     hoehe = atof(f[9]);
   } else if (!strcmp(f[0] + 2, "RMC") && n > 9 && nmea_um - ubx_um > 2000000) {
     int h = atoi(f[1]), d = atoi(f[9]);
-    int64_t utc = d ? tage(2000 + d % 100, d / 100 % 100, d / 10000) * 86400 + h / 10000 * 3600 + h / 100 % 100 * 60 + h % 100 : 0;
+    int64_t utc = d && *f[2] == 'A' ? tage(2000 + d % 100, d / 100 % 100, d / 10000) * 86400 + h / 10000 * 3600 + h / 100 % 100 * 60 + h % 100 : 0;
+    // Ohne Empfang erfinden manche Module ein Datum.
     melde(*f[2] == 'A', sats, atof(f[7]) * 51.4444f, atof(f[8]), hoehe, utc, grad(f[3], f[4]), grad(f[5], f[6]));
   }
 }

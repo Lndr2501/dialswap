@@ -14,4 +14,6 @@ for b in 1 2 3 4 5; do  # Empfang kommt beim Anfahren wieder
 done
 strecke 4.5 > "$t/r"
 [ "$(sport)" = 1 ] || { echo "Schnelle Kurve zeigt kein Sport"; exit 1; }
+cc -g -Wall -Wno-unused-result -Wno-format-truncation -fsanitize=address,undefined -D_GNU_SOURCE -I../fahrt -I../../firmware/auto-display/main stoerungen.c -lm -o "$t/s"
+"$t/s" | grep -E "^(ok|SCHLECHT|  FEHLER)"
 echo "nachfahren ok"

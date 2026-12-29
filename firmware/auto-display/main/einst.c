@@ -9,7 +9,7 @@
 #include "nvs_flash.h"
 #include "seiten.h"
 
-#define VERSION 3
+#define VERSION 4
 
 Einst einst;
 Merk merk;

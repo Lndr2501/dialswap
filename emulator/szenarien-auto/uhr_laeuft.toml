@@ -1,0 +1,19 @@
+name = "Fällt die Sensorbox aus, läuft die Uhr weiter"
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+warte_auf = "GPS hat Empfang"
+chip = "sensor"
+ms = 12000
+[[schritt]]
+laufe = 1000
+[[schritt]]
+hole = "/w"
+enthaelt = "\"uhr\":\"14:20\""
+[[schritt]]
+leitung = "trennen"
+[[schritt]]
+laufe = 60000
+[[schritt]]
+hole = "/w"
+enthaelt = "\"uhr\":\"14:21\""

@@ -48,18 +48,26 @@ static void beende(void) {
 }
 
 bool fahrt_takt(const Ein *e, const Aus *a, float dt) {
-  static float rest;
+  static float rest, km;  // km: Zehn Meter sammeln, sonst rundet der float einer langen Fahrt jeden Takt weg.
+  static bool dabei;      // Fahrt lief schon, seit das Display an ist
   Fahrt *f = &merk.fahrt;
-  if (f->start && e->utc && (e->utc > (int64_t)f->ende + PAUSE || !einst.buch)) beende();
-  if (einst.buch && a->v_ok && a->v > 1 && e->gps_ok && e->utc) {
+  if (f->start && dabei && a->nachtrag > 0) f->ende = e->utc;  // langer Tunnel
+  // Ohne Empfang und mit laufendem Motor weiß niemand, ob er steht.
+  bool weiss = e->gps_ok || e->rpm < 1;
+  if (f->start && e->utc && ((weiss && e->utc > (int64_t)f->ende + PAUSE) || !einst.buch)) beende();
+  if (einst.buch && a->v_ok && (a->v > 1 || a->nachtrag > 0) && e->gps_ok && e->utc) {
+    dabei = true;
     if (!f->start) {
       *f = (Fahrt){.start = e->utc, .la1 = e->lat, .lo1 = e->lon};
-      rest = 0;
+      // Losgefahren, bevor das GPS so weit war: Die Fahrt begann am Parkplatz.
+      if (a->nachtrag > 0) { f->la1 = a->von_la; f->lo1 = a->von_lo; }
+      rest = km = 0;
       printf("FAHRT beginnt\n");
     }
     f->ende = e->utc;
     if (f->start > f->ende) f->start = f->ende - f->sek;  // die Uhr wurde zurückgestellt
-    f->km += a->v / 3600 * dt;
+    km += a->nachtrag + a->v / 3600 * dt;
+    if (km > 0.01f) { f->km += km; km = 0; }
     for (rest += dt; rest >= 1; rest--) f->sek++;
     f->la2 = e->lat; f->lo2 = e->lon;
   }

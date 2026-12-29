@@ -14,15 +14,16 @@ const char *const SEITE[] = {"uebersicht", "sport", "reise", "reifen", "temp", "
 static float v_alt[8];
 static int v_i;
 static uint32_t gps_nr;
-static float gps_still, kabel_still, gang_still, stand_t, seite_t, volt_t;
+static float gps_still, ohne, ohne_war, seit_ort, kabel_still, gang_still, stand_t, seite_t, volt_t;
 static float hS, hR;        // so lange bleiben Sport und Reifen noch stehen
 static float zeig100, zeig80, zeigB, t80, bv;
-static char gemeldet[12][8];
+static struct { char id[8]; bool rot; float weg; } gemeldet[12];  // weg: so lange schon vorbei
 
 void denke_start(void) {
   memset(v_alt, 0, sizeof v_alt);
   gps_nr = 0;
   gps_still = 99;
+  ohne = seit_ort = 0;
 }
 
 float denke_drehzahl(float v, int g) { return v / 3.6f / einst.umfang * 60 * einst.ue[g - 1] * einst.achse; }
@@ -36,14 +37,26 @@ static void tempo(const Ein *e, Aus *a, float dt) {
   a->v_ok = gps_still < 2;
   static float steig, gps_steht, ax_ruhig;
   if (e->lage_ok && a->v_ok) a->v += (e->ax - steig) * G * 3.6f * dt;
+  ohne += dt;
+  a->nachtrag = 0;
+  ohne_war = ohne;
   if (zurueck) {  // einfach übernehmen, der Sprung ist keine Steigung
     a->v = e->gps_v;
     for (int i = 0; i < 8; i++) v_alt[i] = a->v;
+    if (merk.la || merk.lo) {
+      float km = hypotf(e->lat - merk.la, (e->lon - merk.lo) * cosf(merk.la * (float)M_PI / 180)) * 111.32f;
+      // Schneller als 250 km/h war er nicht: Dann wurde das Auto versetzt.
+      if (km < ohne * 0.07f && km - seit_ort > 0.03f) { a->nachtrag = km - seit_ort; a->von_la = merk.la; a->von_lo = merk.lo; }
+    }
   }
   if (neu) {
     gps_nr = e->gps_nr;
     float d = (e->gps_v - v_alt[(v_i + 8 - GPS_ALT) % 8]) / 3.6f;
-    if (!e->lage_ok || fabsf(d) > 6) {
+    // So schnell ändert sich kein Tempo. Erst glauben, wenn das GPS dabei bleibt.
+    static int weit;
+    weit = e->lage_ok && fabsf(d) > 6 ? weit + 1 : 0;
+    if (weit && weit < 5) {
+    } else if (!e->lage_ok || weit) {
       a->v += d * 3.6f;
       for (int i = 0; i < 8; i++) v_alt[i] += d * 3.6f;
     } else {
@@ -53,6 +66,8 @@ static void tempo(const Ein *e, Aus *a, float dt) {
     }
     if (e->gps_v < 0.8f && fabsf(e->ax - steig) < 0.04f) a->v = 0;
     gps_steht = e->gps_v < 0.8f ? gps_steht + 0.1f : 0;
+    merk.la = e->lat; merk.lo = e->lon;
+    ohne = seit_ort = 0;
   }
   // Steht das Auto und ruckt nichts, misst der Lagesensor nur den Hang.
   ax_ruhig += (e->ax - ax_ruhig) * fminf(1, dt * 4);
@@ -159,24 +174,25 @@ static int warnungen(const Ein *e, const Aus *a, float dt, Warnung *w) {
   return n;
 }
 
-static bool war_gemeldet(const char *id, bool merken) {
+static bool war_gemeldet(const Warnung *w, bool merken) {
   int frei = -1;
   for (int i = 0; i < 12; i++) {
-    if (!strcmp(gemeldet[i], id)) return true;
-    if (!gemeldet[i][0]) frei = i;
+    if (!strcmp(gemeldet[i].id, w->id)) return true;
+    if (!gemeldet[i].id[0]) frei = i;
   }
-  if (merken && frei >= 0) snprintf(gemeldet[frei], 8, "%s", id);
+  if (merken && frei >= 0) { strcpy(gemeldet[frei].id, w->id); gemeldet[frei].rot = w->rot; gemeldet[frei].weg = 0; }
   return false;
 }
 
 static void warne(const Ein *e, Aus *a, float dt) {
   Warnung w[14];
   int n = warnungen(e, a, dt, w);
-  // Erledigtes vergessen, damit es beim nächsten Mal wieder kommt.
-  for (int i = 0; i < 12; i++) if (gemeldet[i][0]) {
-    bool noch = false;
-    for (int k = 0; k < n; k++) noch |= !strcmp(w[k].id, gemeldet[i]);
-    if (!noch) gemeldet[i][0] = 0;
+  // Erledigtes vergessen, damit es beim nächsten Mal wieder kommt. Aber nicht
+  // sofort: Ein Wert, der um die Grenze pendelt, soll nicht dauernd melden.
+  for (int i = 0; i < 12; i++) if (gemeldet[i].id[0]) {
+    gemeldet[i].weg += dt;
+    for (int k = 0; k < n; k++) if (!strcmp(w[k].id, gemeldet[i].id)) gemeldet[i].weg = 0;
+    if (gemeldet[i].weg > (gemeldet[i].rot ? 20 : 120)) gemeldet[i].id[0] = 0;
   }
   a->offen = 0;
   snprintf(a->offen_was, sizeof a->offen_was, "%s", n ? w[0].was : "");
@@ -189,9 +205,9 @@ static void warne(const Ein *e, Aus *a, float dt) {
     if (a->warn_t <= 0 && !strncmp(a->warn.id, "reif", 4) && noch) hR = 6;
   }
   for (int k = 0; k < n; k++) {
-    if (war_gemeldet(w[k].id, false)) continue;
+    if (war_gemeldet(&w[k], false)) continue;
     if (a->warn_t > 0 && !(w[k].rot && !a->warn.rot)) continue;
-    war_gemeldet(w[k].id, true);
+    war_gemeldet(&w[k], true);
     a->warn = w[k];
     a->warn_t = 5;
     printf("WARNUNG %s %s\n", w[k].id, w[k].wert);
@@ -288,10 +304,15 @@ void denke(const Ein *e, Aus *a, float dt) {
   uhrzeit(e, a);
   temperaturen(e, a, dt);
   warne(e, a, dt);
+  float km = a->nachtrag;
+  if (km) merk.zeit += fminf(ohne_war, km * 360);
   if (a->v_ok && a->v > 1) {
-    float km = a->v / 3600 * dt;
-    merk.km += km;
+    km += a->v / 3600 * dt;
+    seit_ort += a->v / 3600 * dt;
     merk.zeit += dt;
+  }
+  if (km) {
+    merk.km += km;
     for (int i = 0; i < 3; i++) einst.heft[i].km -= km;
   }
   seite_t += dt;

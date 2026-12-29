@@ -1,6 +1,7 @@
 // Temperaturfühler DS18B20 an einer Leitung. Jeder bekommt beim ersten Mal
 // einen festen Platz (0 innen, 1 außen, 2 Öl) und behält ihn, auch wenn er
 // abgezogen war: Der Platz hängt an der Adresse des Fühlers.
+#include <math.h>
 #include <stdio.h>
 #include <string.h>
 #include "box.h"
@@ -61,6 +62,11 @@ static void aufgabe(void *x) {
       if (!geraet[i]) {
         fehlt |= adresse[i] != 0;
       } else if (ds18b20_get_temperature(geraet[i], &t) == ESP_OK) {
+        // Genau 85 meldet ein Fühler, der kurz keinen Strom hatte und noch nicht gemessen hat.
+        static float war[PLAETZE];
+        bool falsch = t == 85 && fabsf(war[i] - 85) > 5;
+        war[i] = t;
+        if (falsch) continue;
         sende("T,%d,%.1f", i, t);
         printf("TEMP %d %.1f\n", i, t);  // am USB lesbar, auch ohne Display
       } else {

@@ -1,0 +1,46 @@
+name = "Auf dem Tisch getestet, dann eingebaut: Der Lagesensor eicht sich neu"
+[[schritt]]
+auto = "motor=0"
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+auto = "tisch=1"
+[[schritt]]
+laufe = 5000
+[[schritt]]
+nicht = "LAGE geeicht"
+chip = "display"
+[[schritt]]
+auto = "tisch=0"
+[[schritt]]
+warte_auf = "LAGE geeicht"
+chip = "display"
+ms = 4000
+[[schritt]]
+auto = "tisch=1"
+[[schritt]]
+laufe = 4000
+[[schritt]]
+auto = "tisch=0"
+[[schritt]]
+warte_auf = "LAGE geeicht"
+chip = "display"
+ms = 6000
+[[schritt]]
+nicht = "SEITE sport"
+chip = "display"
+[[schritt]]
+auto = "motor=1"
+[[schritt]]
+laufe = 1000
+[[schritt]]
+auto = "gas=1"
+[[schritt]]
+warte_auf = "SEITE sport"
+chip = "display"
+ms = 9000
+[[schritt]]
+laufe = 500
+[[schritt]]
+bild = "../lauf/auto/vom_tisch.png"
+sichtbar = true

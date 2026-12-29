@@ -1,0 +1,71 @@
+name = "Ein Fühler verliert kurz den Strom: 85 °C wird nie angezeigt"
+[[schritt]]
+laufe = 9000
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+setze = "sensor.aussen"
+eingabe = "stecken"
+[[schritt]]
+laufe = 500
+[[schritt]]
+nicht = "TEMP 1 85.0"
+chip = "sensor"
+[[schritt]]
+laufe = 9000
+[[schritt]]
+stimmt = "aussen"
+toleranz = 1

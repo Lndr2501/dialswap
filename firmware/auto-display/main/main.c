@@ -27,6 +27,7 @@
 static Ein ein;
 static Aus aus;
 static SemaphoreHandle_t schloss;
+static int64_t utc_um, utc_da;  // Uhrzeit und wann sie kam
 static int64_t kabel_um = -1, gps_um = -1, temp_um[3];
 static uint32_t gesendet, kaputt, bilder;
 
@@ -63,7 +64,7 @@ static void zeile(char *z) {
     if (utc) {
       static int64_t gestellt;
       if (llabs(utc - gestellt) > 3600) { uhr_stelle(utc); gestellt = utc; }
-      ein.utc = utc;
+      utc_da = utc; utc_um = t;
     }
     if (!fix) return;
     ein.gps_nr++;
@@ -128,23 +129,31 @@ static void lies_lage(float dt) {
   float g[3];
   ein.lage_ok = lage_lies(g);
   if (!ein.lage_ok) return;
-  if (!merk.geeicht) {
-    // Im Stand zeigt nur die Schwerkraft: So weiß er, wie schräg er sitzt.
-    bool ruhig = !(ein.rpm > 0) && (gps_um < 0 || ein.gps_v < 1);
-    if (!ruhig) { still = 0; memset(summe, 0, sizeof summe); ein.lage_ok = false; return; }
-    for (int i = 0; i < 3; i++) summe[i] += g[i] * dt;
-    if ((still += dt) < 0.8f) { ein.lage_ok = false; return; }
-    float b = sqrtf(summe[0] * summe[0] + summe[1] * summe[1] + summe[2] * summe[2]);
-    for (int i = 0; i < 3; i++) { merk.unten[i] = summe[i] / b; summe[i] = 0; }
+  // Im Stand zeigt nur die Schwerkraft: So weiß er, wie schräg er sitzt. Sitzt
+  // er plötzlich ganz anders, wurde er umgebaut, etwa vom Tisch ins Auto.
+  bool ruhig = !(ein.rpm > 0) && (gps_um < 0 || ein.gps_v < 1);
+  for (int i = 0; i < 3; i++) if (still > 0 && fabsf(g[i] - summe[i] / still) > 0.06f) ruhig = false;
+  if (!ruhig) { still = 0; memset(summe, 0, sizeof summe); }
+  else { for (int i = 0; i < 3; i++) summe[i] += g[i] * dt; still += dt; }
+  if (still >= (merk.geeicht ? 2 : 0.8f)) {
+    float b = sqrtf(summe[0] * summe[0] + summe[1] * summe[1] + summe[2] * summe[2]), gleich = 0;
+    for (int i = 0; i < 3; i++) gleich += (summe[i] /= b) * merk.unten[i];
+    // cos 15°: So steil parkt niemand. Flach auf dem Tisch weiß er nicht, wo vorn ist.
+    bool flach = fabsf(summe[2]) > 0.98f;
+    if (merk.geeicht && gleich < 0.966f) merk.geeicht = false;
+    if (!merk.geeicht && !flach) {
+      memcpy(merk.unten, summe, sizeof summe);
+      merk.geeicht = geaendert = true;
+      printf("LAGE geeicht %.2f %.2f %.2f\n", merk.unten[0], merk.unten[1], merk.unten[2]);
+    }
     still = 0;
-    merk.geeicht = true;
-    printf("LAGE geeicht %.2f %.2f %.2f\n", merk.unten[0], merk.unten[1], merk.unten[2]);
+    memset(summe, 0, sizeof summe);
   }
+  if (!merk.geeicht) { ein.lage_ok = false; return; }
   // oben = Richtung der Schwerkraftmessung, vorn = vom Fahrer weg, waagerecht
   const float *o = merk.unten;
   float vorn[3] = {o[2] * o[0], o[2] * o[1], o[2] * o[2] - 1};
   float l = sqrtf(vorn[0] * vorn[0] + vorn[1] * vorn[1] + vorn[2] * vorn[2]);
-  if (l < 0.2f) { ein.lage_ok = false; return; }  // liegt flach auf dem Tisch
   for (int i = 0; i < 3; i++) vorn[i] /= l;
   float rechts[3] = {vorn[1] * o[2] - vorn[2] * o[1], vorn[2] * o[0] - vorn[0] * o[2], vorn[0] * o[1] - vorn[1] * o[0]};
   ein.ax = g[0] * vorn[0] + g[1] * vorn[1] + g[2] * vorn[2];
@@ -165,6 +174,7 @@ static void rechne(void *x) {
     lies_kabel();
     lies_usb();
     lies_lage(dt);
+    if (utc_da) ein.utc = utc_da + (t - utc_um) / 1000000;  // läuft auch ohne GPS weiter
     ein.kabel_ok = kabel_um >= 0 && t - kabel_um < 1000000;
     if (!ein.kabel_ok) { ein.rpm = 0; if (kabel_um >= 0) { kabel_um = -1; printf("KABEL Sensorbox weg\n"); } }
     ein.gps_ok = gps_um >= 0 && t - gps_um < 1500000;
@@ -253,7 +263,8 @@ void app_main(void) {
   ESP_ERROR_CHECK(uart_set_pin(KABEL, 43, 44, -1, -1));
   esp_lcd_panel_handle_t panel = anzeige_start();
   if (!lage_start()) printf("LAGE Sensor antwortet nicht\n");
-  ein.utc = uhr_lies();
+  utc_da = uhr_lies();
+  utc_um = esp_timer_get_time();
   aus.sonne_auf = aus.sonne_unter = -1;
   denke_start();
   xTaskCreatePinnedToCore(male, "male", 16384, panel, 3, NULL, 1);

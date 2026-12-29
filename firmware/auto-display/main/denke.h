@@ -60,6 +60,7 @@ typedef struct {
   bool geeicht;
   Fahrt fahrt;             // läuft gerade, start 0: keine
   bool handy;              // war schon einmal verbunden
+  float la, lo;            // letzter bekannter Ort, 0: noch keiner
 } Merk;
 
 typedef struct {
@@ -71,6 +72,8 @@ typedef struct {
 typedef struct {
   float v, steig, laengs, quer;  // km/h, sin, g, g
   bool v_ok;
+  // Ohne Empfang gefahren, etwa im Tunnel: Luftlinie in km und wo sie begann. Gilt einen Takt.
+  float nachtrag, von_la, von_lo;
   int gang;                // 0: keiner erkannt
   bool hochschalten;
   // 0–100: 0 aus, 1 läuft, 2 bereit, 3 geschafft

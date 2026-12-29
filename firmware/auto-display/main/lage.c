@@ -1,8 +1,11 @@
 #include "lage.h"
+#include <stdio.h>
 #include <time.h>
 #include "anzeige.h"
 
 static i2c_master_dev_handle_t lage, uhr;
+static int stumm;
+static bool richte_ein(void);
 
 static bool schreibe(i2c_master_dev_handle_t d, uint8_t reg, uint8_t wert) {
   return i2c_master_transmit(d, (uint8_t[]){reg, wert}, 2, 20) == ESP_OK;
@@ -16,6 +19,10 @@ bool lage_start(void) {
   ESP_ERROR_CHECK(i2c_master_bus_add_device(anzeige_i2c(), &c, &lage));
   c.device_address = 0x51;
   ESP_ERROR_CHECK(i2c_master_bus_add_device(anzeige_i2c(), &c, &uhr));
+  return richte_ein();
+}
+
+static bool richte_ein(void) {
   uint8_t id;
   return lies(lage, 0x00, &id, 1) && id == 0x05 &&
          schreibe(lage, 0x02, 0x40) &&  // CTRL1: Adresse zählt mit, kleines Byte zuerst
@@ -26,9 +33,12 @@ bool lage_start(void) {
 
 bool lage_lies(float g[3]) {
   uint8_t b[6];
-  if (!lies(lage, 0x35, b, 6)) return false;
-  for (int i = 0; i < 3; i++) g[i] = (int16_t)(b[2 * i] | b[2 * i + 1] << 8) / 8192.0f;
-  return true;
+  bool da = lies(lage, 0x35, b, 6);
+  for (int i = 0; da && i < 3; i++) g[i] = (int16_t)(b[2 * i] | b[2 * i + 1] << 8) / 8192.0f;
+  // Ohne Schwerkraft misst er nicht: Nach einem Aussetzer hat er seine Einstellungen vergessen.
+  if (da && g[0] * g[0] + g[1] * g[1] + g[2] * g[2] > 0.1f) { stumm = 0; return true; }
+  if (++stumm % 50 == 0 && richte_ein()) printf("LAGE Sensor neu gestartet\n");
+  return false;
 }
 
 static int aus_bcd(uint8_t v) { return (v >> 4) * 10 + (v & 15); }

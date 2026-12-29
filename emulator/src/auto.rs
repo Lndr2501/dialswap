@@ -98,6 +98,8 @@ pub struct Auto {
     faellig: [f64; 3],
     rad: usize,
     gesagt: bool,
+    /// So schräg lehnt das Display gerade, in Grad
+    neigung: f64,
 }
 
 const FUEHLER: [&str; 3] = ["innen", "aussen", "oel"];
@@ -115,7 +117,7 @@ impl Auto {
             plan, zufall: Zufall(0x5712_4300_E198_7001), t: 0.0, probefahrt: true, runde: 0.0, dran: 0, wunsch: [0.0; 2],
             v: 0.0, gas: 0.0, bremse: 0.0, gang: 1, schalten: 0.0, seit: 9.0, rpm: 0.0, laengs: 0.0, quer: 0.0, steig: 0.0, kurs: 212.0,
             hoehe: 184.0, lat: 51.3, lon: 9.5, km: 0.0, volt: 12.5, temp: [14.0, 5.0, 64.0], luft: 5.0, stauwaerme: 0.0, druck: [2.2, 2.2, 2.5, 2.5],
-            leck: false, nacht: false, geparkt: 0.0, motor_aus: false, batterie_schwach: false, phase: 0.0, gps: Gps::neu(), faellig: [0.0; 3], rad: 0, gesagt: false,
+            leck: false, nacht: false, geparkt: 0.0, motor_aus: false, batterie_schwach: false, phase: 0.0, gps: Gps::neu(), faellig: [0.0; 3], rad: 0, gesagt: false, neigung: NEIGUNG,
         }
     }
 
@@ -242,7 +244,7 @@ impl Auto {
         let mut miss = |x: f64| x + self.zufall.um(0.008);
         let w = self.steig.atan();
         let (vorn, rechts, oben) = (miss(self.laengs + w.sin()), miss(self.quer), miss(w.cos() + if self.rpm > 0.0 { 0.01 * (self.t * 400.0).sin() } else { 0.0 }));
-        let (sn, cn) = NEIGUNG.to_radians().sin_cos();
+        let (sn, cn) = self.neigung.to_radians().sin_cos();
         if let Some(l) = &mut chips[d].lage {
             l.stelle([rechts, oben * cn + vorn * sn, oben * sn - vorn * cn]);
         }
@@ -326,6 +328,8 @@ impl Auto {
             "nacht" => self.nacht = an,
             "parken" => self.geparkt += w.max(0.0),
             "motor" => self.motor_aus = !an,
+            // Das Display liegt flach auf dem Tisch statt im Kombi.
+            "tisch" => self.neigung = if an { 90.0 } else { NEIGUNG },
             "gps" => self.gps.empfang = an,
             // Wackelkontakt: Das Modul startet neu und verschluckt so oft den Befehl für NAV-PVT.
             "gps_neu" => self.gps = Gps { naechste: self.t + 0.4, schluckt: w as u32, ..Gps::neu() },
