@@ -1,0 +1,27 @@
+name = "Empfang kommt beim Rausfahren aus der Garage wieder: kein falsches Sport"
+[[schritt]]
+auto = "gps=0"
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+laufe = 9000
+[[schritt]]
+auto = "gas=0.16"
+[[schritt]]
+laufe = 5000
+[[schritt]]
+auto = "gps=1"
+[[schritt]]
+laufe = 5000
+[[schritt]]
+stimmt = "v"
+toleranz = 3
+[[schritt]]
+bild = "../lauf/auto/tunnel.png"
+sichtbar = true
+[[schritt]]
+nicht = "SEITE sport"
+chip = "display"
+[[schritt]]
+nicht = "SEITE handy"
+chip = "display"

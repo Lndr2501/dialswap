@@ -20,6 +20,7 @@ Bitte schneide Kennzeichen, Fahrgestellnummer und Kilometerstand aus Fotos raus,
    bin/labor bauen --brett bretter/auto.toml
    bin/labor test --brett bretter/auto.toml szenarien-auto/*.toml
    ../tests/fahrt/lauf.sh
+   ../tests/nachfahren/lauf.sh
    ```
 
 3. Neues Verhalten bekommt ein eigenes Szenario in `emulator/szenarien-auto/`. Schau dir die Bilder an, die dabei entstehen.

@@ -31,10 +31,15 @@ float denke_drehzahl(float v, int g) { return v / 3.6f / einst.umfang * 60 * ein
 // Was der Lagesensor mehr misst, als das Tempo zunimmt, ist die Steigung.
 static void tempo(const Ein *e, Aus *a, float dt) {
   bool neu = e->gps_ok && e->gps_nr != gps_nr;
+  bool zurueck = neu && gps_still >= 2;  // Empfang kommt wieder, vielleicht mitten in der Fahrt
   gps_still = neu ? 0 : gps_still + dt;
   a->v_ok = gps_still < 2;
   static float steig, gps_steht, ax_ruhig;
   if (e->lage_ok && a->v_ok) a->v += (e->ax - steig) * G * 3.6f * dt;
+  if (zurueck) {  // einfach übernehmen, der Sprung ist keine Steigung
+    a->v = e->gps_v;
+    for (int i = 0; i < 8; i++) v_alt[i] = a->v;
+  }
   if (neu) {
     gps_nr = e->gps_nr;
     float d = (e->gps_v - v_alt[(v_i + 8 - GPS_ALT) % 8]) / 3.6f;

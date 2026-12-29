@@ -25,6 +25,8 @@ bin/labor test --brett bretter/auto.toml szenarien-auto/*.toml   # 1 bis 2 min
 
 Den Speicher des Fahrtenbuchs prüft `../tests/fahrt/lauf.sh` direkt auf dem PC (9.000 Fahrten, Stromausfälle mitten im Schreiben).
 
+Eine echte Fahrt, aufgezeichnet mit GPS und Bewegungssensor, spielt `../tests/nachfahren/lauf.sh fahrt.txt` in unter einer Sekunde durch den Rechenkern. Eine Zeile je Messung: Zeit in s, Tempo in km/h (-1 ohne Empfang), längs in m/s² (+ beim Anfahren), quer in m/s² (+ in der Rechtskurve), Rütteln in m/s². Ohne Datei läuft ein Selbsttest.
+
 Rückgabewert 0 = alles bestanden, 1 = Fehler. Jeder Befehl gibt eine Zeile JSON aus.
 
 ## Webseite
