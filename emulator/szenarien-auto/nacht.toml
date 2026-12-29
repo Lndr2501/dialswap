@@ -1,0 +1,46 @@
+name = "Nachts dunkler und in Bernstein, am Tag zurück"
+[[schritt]]
+laufe = 6000
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+pruefe = "display.werte"
+feld = "licht"
+min = 95
+max = 100
+[[schritt]]
+auto = "nacht=1"
+[[schritt]]
+warte_auf = "NACHT 1"
+chip = "display"
+ms = 5000
+[[schritt]]
+laufe = 4000
+[[schritt]]
+pruefe = "display.werte"
+feld = "licht"
+min = 35
+max = 45
+[[schritt]]
+bild = "../lauf/auto/nacht.png"
+sichtbar = true
+[[schritt]]
+auto = "nacht=0"
+[[schritt]]
+warte_auf = "NACHT 0"
+chip = "display"
+ms = 5000
+[[schritt]]
+laufe = 4000
+[[schritt]]
+pruefe = "display.werte"
+feld = "licht"
+min = 95
+max = 100
+[[schritt]]
+handy = "tag hell"
+[[schritt]]
+laufe = 500
+[[schritt]]
+bild = "../lauf/auto/hell.png"
+sichtbar = true

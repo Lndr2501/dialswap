@@ -1,0 +1,89 @@
+name = "Das Fahrtenbuch zählt Fahrten und übersteht Stromausfall"
+[[schritt]]
+warte_auf = "FAHRTEN 0 gespeichert"
+chip = "display"
+ms = 3000
+[[schritt]]
+warte_auf = "FAHRT beginnt"
+chip = "display"
+ms = 15000
+[[schritt]]
+warte_auf = "GANG 3"
+chip = "display"
+ms = 25000
+[[schritt]]
+laufe = 26000
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+auto = "bremse=1"
+[[schritt]]
+laufe = 9000
+[[schritt]]
+pruefe = "display.werte"
+feld = "v"
+min = 0
+max = 0
+[[schritt]]
+auto = "parken=300"
+[[schritt]]
+laufe = 1500
+[[schritt]]
+nicht = "FAHRT fertig"
+chip = "display"
+[[schritt]]
+neustart = "display"
+[[schritt]]
+warte_auf = "BEREIT"
+chip = "display"
+ms = 5000
+[[schritt]]
+auto = "parken=900"
+[[schritt]]
+warte_auf = "FAHRT fertig"
+chip = "display"
+ms = 12000
+[[schritt]]
+warte_auf = "FAHRT 1 gespeichert"
+chip = "display"
+ms = 3000
+[[schritt]]
+handy = "ort Zuhause|51.3|9.5"
+[[schritt]]
+laufe = 500
+[[schritt]]
+neustart = "display"
+[[schritt]]
+warte_auf = "FAHRTEN 1 gespeichert"
+chip = "display"
+ms = 5000
+[[schritt]]
+laufe = 8000
+[[schritt]]
+nicht = "FAHRT 2"
+chip = "display"
+[[schritt]]
+auto = "probefahrt=1"
+[[schritt]]
+warte_auf = "FAHRT beginnt"
+chip = "display"
+ms = 15000
+[[schritt]]
+laufe = 34000
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+auto = "bremse=1"
+[[schritt]]
+laufe = 9000
+[[schritt]]
+auto = "parken=900"
+[[schritt]]
+warte_auf = "FAHRT 2 gespeichert"
+chip = "display"
+ms = 5000
+[[schritt]]
+pruefe = "display.werte"
+feld = "kaputt"
+min = 0
+max = 0

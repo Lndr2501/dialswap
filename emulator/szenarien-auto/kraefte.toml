@@ -1,0 +1,56 @@
+name = "Schnelle Kurve und Vollbremsung zeigen Sport, danach wieder Übersicht"
+[[schritt]]
+warte_auf = "GANG 3"
+chip = "display"
+ms = 25000
+[[schritt]]
+auto = "runde=71"
+[[schritt]]
+warte_auf = "SEITE sport"
+chip = "display"
+ms = 14000
+[[schritt]]
+laufe = 1300
+[[schritt]]
+bild = "../lauf/auto/kurve_sport.png"
+sichtbar = true
+[[schritt]]
+warte_auf = "SEITE uebersicht"
+chip = "display"
+ms = 12000
+[[schritt]]
+auto = "runde=92"
+[[schritt]]
+auto = "reifen=0"
+[[schritt]]
+warte_auf = "SEITE sport"
+chip = "display"
+ms = 10000
+[[schritt]]
+laufe = 700
+[[schritt]]
+bild = "../lauf/auto/bremst.png"
+sichtbar = true
+[[schritt]]
+warte_auf = "BREMSWEG"
+chip = "display"
+ms = 8000
+[[schritt]]
+laufe = 500
+[[schritt]]
+bild = "../lauf/auto/bremsweg.png"
+sichtbar = true
+[[schritt]]
+warte_auf = "SEITE uebersicht"
+chip = "display"
+ms = 9000
+[[schritt]]
+laufe = 500
+[[schritt]]
+bild = "../lauf/auto/stand.png"
+sichtbar = true
+[[schritt]]
+pruefe = "display.werte"
+feld = "kaputt"
+min = 0
+max = 0

@@ -1,0 +1,77 @@
+name = "Warnungen kommen und gehen"
+[[schritt]]
+laufe = 6000
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+auto = "reifen=1"
+[[schritt]]
+warte_auf = "WARNUNG reif2"
+chip = "display"
+ms = 10000
+[[schritt]]
+laufe = 300
+[[schritt]]
+bild = "../lauf/auto/reifen.png"
+sichtbar = true
+[[schritt]]
+warte_auf = "SEITE reifen"
+chip = "display"
+ms = 8000
+[[schritt]]
+auto = "reifen=0"
+[[schritt]]
+laufe = 4000
+[[schritt]]
+auto = "volt=1"
+[[schritt]]
+warte_auf = "WARNUNG volt"
+chip = "display"
+ms = 10000
+[[schritt]]
+laufe = 300
+[[schritt]]
+bild = "../lauf/auto/batterie.png"
+sichtbar = true
+[[schritt]]
+auto = "volt=0"
+[[schritt]]
+laufe = 5000
+[[schritt]]
+auto = "glatt=1"
+[[schritt]]
+warte_auf = "WARNUNG glatt"
+chip = "display"
+ms = 14000
+[[schritt]]
+auto = "glatt=0"
+[[schritt]]
+laufe = 4000
+[[schritt]]
+auto = "oelwechsel=1"
+[[schritt]]
+warte_auf = "WARNUNG heft0"
+chip = "display"
+ms = 10000
+[[schritt]]
+auto = "oelwechsel=0"
+[[schritt]]
+auto = "kalt=1"
+[[schritt]]
+laufe = 6000
+[[schritt]]
+auto = "gas=1"
+[[schritt]]
+warte_auf = "WARNUNG kalt"
+chip = "display"
+ms = 9000
+[[schritt]]
+auto = "gas=0"
+[[schritt]]
+laufe = 5000
+[[schritt]]
+auto = "reifen=1"
+[[schritt]]
+warte_auf = "WARNUNG reif2"
+chip = "display"
+ms = 10000

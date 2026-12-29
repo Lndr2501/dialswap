@@ -1,0 +1,33 @@
+name = "Zwei Fühler, Werte auf dem Display, auch Minusgrade"
+
+[[schritt]]
+setze = "sensor.t2"
+eingabe = "temperatur=21.5"
+[[schritt]]
+setze = "sensor.t1"
+eingabe = "temperatur=-12.25"
+[[schritt]]
+warte_auf = "BEREIT"
+chip = "display"
+ms = 2000
+[[schritt]]
+warte_auf = "ZEIGT 0 -12."
+chip = "display"
+ms = 4000
+[[schritt]]
+warte_auf = "ZEIGT 1 21.5"
+chip = "display"
+ms = 4000
+[[schritt]]
+laufe = 100
+[[schritt]]
+bild = "../lauf/messwerte.png"
+sichtbar = true
+[[schritt]]
+pruefe = "display.board"
+feld = "beleuchtung_prozent"
+min = 65
+max = 75
+[[schritt]]
+nicht = "ESP_ERROR_CHECK"
+chip = "display"

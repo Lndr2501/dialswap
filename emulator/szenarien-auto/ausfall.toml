@@ -1,0 +1,85 @@
+name = "Fällt ein Fühler aus, zeigt das Display keinen falschen Wert"
+[[schritt]]
+warte_auf = "GANG 3"
+chip = "display"
+ms = 25000
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+auto = "gas=0.15"
+[[schritt]]
+auto = "gps=0"
+[[schritt]]
+laufe = 3500
+[[schritt]]
+pruefe = "display.werte"
+feld = "gps"
+min = -1
+max = -1
+[[schritt]]
+pruefe = "display.werte"
+feld = "v"
+min = 0
+max = 0
+[[schritt]]
+bild = "../lauf/auto/ohne_gps.png"
+sichtbar = true
+[[schritt]]
+auto = "gps=1"
+[[schritt]]
+laufe = 3000
+[[schritt]]
+stimmt = "v"
+toleranz = 4
+[[schritt]]
+leitung = "trennen"
+[[schritt]]
+warte_auf = "KABEL Sensorbox weg"
+chip = "display"
+ms = 3000
+[[schritt]]
+warte_auf = "WARNUNG kabel"
+chip = "display"
+ms = 7000
+[[schritt]]
+laufe = 300
+[[schritt]]
+bild = "../lauf/auto/ohne_kabel.png"
+sichtbar = true
+[[schritt]]
+leitung = "verbinden"
+[[schritt]]
+warte_auf = "KABEL Sensorbox da"
+chip = "display"
+ms = 3000
+[[schritt]]
+laufe = 1500
+[[schritt]]
+stimmt = "rpm"
+toleranz = 200
+[[schritt]]
+setze = "sensor.oel"
+eingabe = "abziehen"
+[[schritt]]
+laufe = 18000
+[[schritt]]
+handy = "seite temp"
+[[schritt]]
+laufe = 800
+[[schritt]]
+bild = "../lauf/auto/ohne_oel.png"
+sichtbar = true
+[[schritt]]
+setze = "sensor.oel"
+eingabe = "stecken"
+# Höchstens 5 s bis zur nächsten Suche, dann noch eine Messrunde.
+[[schritt]]
+laufe = 8000
+[[schritt]]
+stimmt = "oel"
+toleranz = 1.0
+[[schritt]]
+pruefe = "display.werte"
+feld = "kaputt"
+min = 0
+max = 0

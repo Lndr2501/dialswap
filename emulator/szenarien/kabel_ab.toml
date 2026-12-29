@@ -1,0 +1,17 @@
+name = "Kabel ab: Werte verschwinden statt stehen zu bleiben, danach geht es weiter"
+
+[[schritt]]
+warte_auf = "ZEIGT 1"
+chip = "display"
+[[schritt]]
+leitung = "trennen"
+[[schritt]]
+warte_auf = "VERALTET 1"
+chip = "display"
+ms = 7000
+[[schritt]]
+leitung = "verbinden"
+[[schritt]]
+warte_auf = "ZEIGT 0"
+chip = "display"
+ms = 6000

@@ -1,0 +1,21 @@
+[workspace]
+exclude = ["teile", "fremd"]
+
+[package]
+name = "labor"
+version = "0.1.0"
+edition = "2021"
+publish = false
+description = "Virtueller Prüfstand: ESP32-C3 und ESP32-S3 mit ihrer echten Firmware, gekoppelt und von Agenten bedienbar"
+
+[dependencies]
+addr2line = "0.27"
+esp-part = { path = "fremd/esp-part" }
+libc = "0.2"
+png = "0.18"
+serde = { version = "1", features = ["derive"] }
+serde_json = { version = "1", features = ["preserve_order"] }
+toml = "0.9"
+
+[profile.release]
+opt-level = 3

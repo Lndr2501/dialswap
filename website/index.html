@@ -1,0 +1,219 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kuckuck – runder Bordcomputer für den W124</title>
+<meta name="description" content="Kuckuck ersetzt Drehzahlmesser und Uhr im Mercedes W124 durch ein rundes Display. Tacho und Kilometerzähler bleiben original. Offener Bauplan mit Firmware, 3D-Modellen und virtuellem Prüfstand.">
+<meta name="theme-color" content="#222428">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Kuckuck – runder Bordcomputer für den W124">
+<meta property="og:description" content="Ein rundes Display im Original-Kombi. Offener Bauplan, Firmware und 3D-Modelle.">
+<meta property="og:url" content="https://lndr2501.github.io/kuckuck/">
+<meta property="og:image" content="https://lndr2501.github.io/kuckuck/bilder/vorschau.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="canonical" href="https://lndr2501.github.io/kuckuck/">
+<link rel="icon" href="bilder/zeichen.svg" type="image/svg+xml">
+<link rel="preload" href="schrift/barlow-500.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<a class="sprung" href="#inhalt">Zum Inhalt</a>
+
+<header class="kopf">
+  <a class="marke" href="#oben" aria-label="Kuckuck, nach oben">
+    <svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><path d="M5.6 18.4a9 9 0 1 1 12.8 0" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round"/><path d="M12 12 7.4 8.6" stroke="#ff9420" stroke-width="2.5" stroke-linecap="round"/></svg>
+    Kuckuck
+  </a>
+  <nav aria-label="Seite">
+    <a href="#anzeige">Anzeige</a>
+    <a href="#einbau">Einbau</a>
+    <a href="#nachbauen">Nachbauen</a>
+    <a href="#mitmachen">Mitmachen</a>
+  </nav>
+  <a class="knopf klein" href="https://github.com/Lndr2501/kuckuck">GitHub</a>
+</header>
+
+<main>
+<section class="held" id="oben">
+  <div class="heldtext">
+    <h1>Aus Drehzahlmesser und Uhr wird ein Bordcomputer</h1>
+    <p>Kuckuck setzt ein rundes Display in das Original-Kombi vom Mercedes W124. Tacho und Kilometerzähler bleiben, wo sie sind.</p>
+    <div class="knoepfe">
+      <a class="knopf hell" href="#nachbauen">Nachbauen</a>
+      <a class="knopf" href="https://github.com/Lndr2501/kuckuck">Code und Modelle</a>
+    </div>
+  </div>
+  <div class="kombi" id="kombi">
+    <img class="cockpit" src="bilder/kombi.webp" srcset="bilder/kombi-klein.webp 1400w, bilder/kombi.webp 2400w" sizes="(max-width: 760px) 190vw, (max-width: 1500px) 100vw, 1500px" width="2400" height="930" alt="Kombiinstrument eines W124 in der Dämmerung, rechts neben dem Tacho das runde Display" fetchpriority="high">
+    <img class="nadel" id="nadel" src="bilder/nadel.webp" width="500" height="500" alt="">
+    <video class="rund" id="film" muted loop playsinline preload="auto" poster="bilder/blatt_klassik.webp" src="film/klassik.mp4" aria-label="Aufnahme vom Display während einer Probefahrt"></video>
+  </div>
+  <div class="regie">
+    <div class="wahl" role="group" aria-label="Zifferblatt">
+      <button type="button" data-blatt="klassik" aria-pressed="true">Klassik</button>
+      <button type="button" data-blatt="zeiger" aria-pressed="false">Zeiger</button>
+      <button type="button" data-blatt="balken" aria-pressed="false">Balken</button>
+      <button type="button" data-blatt="ruhe" aria-pressed="false">Ruhe</button>
+    </div>
+    <button type="button" class="halt" id="halt" aria-label="Fahrt anhalten">
+      <svg viewBox="0 0 16 16" width="16" height="16" aria-hidden="true"><path class="pause" d="M4 3h3v10H4zM9 3h3v10H9z"/><path class="spiel" d="M4.5 2.5v11l9-5.5z"/></svg>
+      <span>Anhalten</span>
+    </button>
+    <p>Gerendertes Kombi, echte Software. Im Display läuft eine Aufnahme der Firmware auf einer erfundenen Probefahrt, die Tachonadel folgt demselben Tempo.</p>
+  </div>
+</section>
+
+<div id="inhalt" class="blatt">
+
+<section class="stand" aria-labelledby="stand-titel">
+  <div>
+    <h2 id="stand-titel">Noch nicht im Auto</h2>
+    <p>Stand 29. Dezember 2026. Was leuchtet, ist fertig.</p>
+  </div>
+  <ul class="lampen">
+    <li class="an"><b>Software</b><span>läuft, nur der Empfang der Reifensensoren fehlt</span></li>
+    <li class="an"><b>Prüfstand</b><span>fährt die echte Firmware am Rechner</span></li>
+    <li><b>Boards</b><span>bestellt, noch nichts aufgespielt</span></li>
+    <li><b>Druck</b><span>konstruiert, noch nicht gedruckt</span></li>
+    <li><b>Auto</b><span>noch nichts gemessen</span></li>
+  </ul>
+</section>
+
+<section class="anzeige" id="anzeige" aria-labelledby="anzeige-titel">
+  <div class="vorspann">
+    <h2 id="anzeige-titel">Kein Knopf, kein Touch</h2>
+    <p>Die Ansicht folgt der Fahrt. Du fährst, das Display sucht sich selbst aus, was gerade zählt.</p>
+  </div>
+  <div class="ansichten">
+    <figure class="gross">
+      <img src="bilder/kurve_sport.webp" width="480" height="480" loading="lazy" alt="Sport-Ansicht mit G-Kraft, Gang und Tempo">
+      <figcaption><h3>Sport</h3><p>Kommt bei kräftigem Gas, harter Bremse oder schneller Kurve. Misst 0 auf 100, 80 auf 120 und den Bremsweg, ohne dass du etwas startest.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="bilder/blatt_klassik.webp" width="480" height="480" loading="lazy" alt="Übersicht mit Drehzahlring, Gang, Uhr, Temperaturen und Batterie">
+      <figcaption><h3>Übersicht</h3><p>Drehzahl, Gang, Uhr, innen, außen, Öl und Batterie. Der Gang wird aus Drehzahl und Tempo gerechnet.</p></figcaption>
+    </figure>
+    <figure>
+      <img src="bilder/reise.webp" width="480" height="480" loading="lazy" alt="Reise-Ansicht mit großem Tempo, Schnitt und Reichweite">
+      <figcaption><h3>Reise</h3><p>Nach fünf Sekunden über 95 km/h. Tempo groß, dazu Schnitt und Reichweite.</p></figcaption>
+    </figure>
+  </div>
+</section>
+
+<section class="warnung" aria-labelledby="warnung-titel">
+  <div class="vorspann">
+    <h2 id="warnung-titel">Meldet sich nur, wenn etwas ist</h2>
+    <p>Eine Warnung steht fünf Sekunden groß im Bild. Danach bleibt eine Zeile, bis die Ursache weg ist. Fällt ein Fühler aus, verschwindet sein Wert, statt stehen zu bleiben.</p>
+  </div>
+  <ul>
+    <li><img src="bilder/reifen.webp" width="480" height="480" loading="lazy" alt="Warnung auf dem Display: Reifen verliert Luft"><p><b>Reifen verliert Luft</b> Danach zeigt das Display alle vier Räder. Der Empfang der Sensoren fehlt noch.</p></li>
+    <li><img src="bilder/batterie.webp" width="480" height="480" loading="lazy" alt="Warnung auf dem Display: Batterie schwach"><p><b>Batterie schwach</b> Zu wenig Spannung bei laufendem Motor, also Lichtmaschine prüfen.</p></li>
+    <li><img src="bilder/glaette.webp" width="480" height="480" loading="lazy" alt="Warnung auf dem Display: Glättegefahr"><p><b>Glättegefahr</b> Ab 3 Grad draußen, einmal groß und dann als Zeile.</p></li>
+  </ul>
+</section>
+
+<section class="handy" aria-labelledby="handy-titel">
+  <div class="telefone">
+    <img src="bilder/handy-fahrt.webp" width="786" height="1252" loading="lazy" alt="Handy-Seite mit Reifendruck, Messwerten und Fahrtenbuch">
+    <img src="bilder/handy-einstellen.webp" width="786" height="1252" loading="lazy" alt="Handy-Seite mit Auswahl von Zifferblatt und Farben">
+  </div>
+  <div class="vorspann">
+    <h2 id="handy-titel">Das Handy darf mit, muss aber nicht</h2>
+    <p>Das Display macht ein eigenes WLAN auf. QR-Code scannen, Seite öffnen, fertig. Keine App, kein Konto, kein Internet.</p>
+    <dl>
+      <dt>Fahrtenbuch</dt><dd>Schreibt jede Fahrt über 300 Meter selbst mit und lässt sich als Tabelle laden. Die Daten bleiben im Display.</dd>
+      <dt>Einstellungen</dt><dd>Vier Zifferblätter, fünf Farbwelten, für Tag und Nacht getrennt. Nur im Stand.</dd>
+      <dt>Tanken und Werkstatt</dt><dd>Liter eintragen, Reichweite bekommen. Ölwechsel und Hauptuntersuchung melden sich von selbst.</dd>
+    </dl>
+  </div>
+</section>
+
+<section class="einbau" id="einbau" aria-labelledby="einbau-titel">
+  <div class="vorspann">
+    <h2 id="einbau-titel">Alte Einheit raus, neue rein</h2>
+    <p>Der gedruckte Halter nutzt die Schrauben und Löcher vom Original. Die alte Einheit bleibt am Stück und passt jederzeit wieder rein. Am Kombi wird nichts gebohrt oder geschnitten.</p>
+  </div>
+  <img class="tausch" src="bilder/teile-05.webp" width="1291" height="537" loading="lazy" alt="Links die originale Einheit mit Drehzahlmesser und Uhr, rechts der gedruckte Halter mit Display">
+  <figure class="umbau">
+    <video controls playsinline preload="none" poster="bilder/umbau.webp" width="1280" height="720" src="film/umbau.mp4"></video>
+    <figcaption>Der ganze Umbau als Animation, 1:18 Minuten, ohne Ton. Cockpit und Kabelwege sind nach Augenmaß gebaut.</figcaption>
+  </figure>
+</section>
+
+<section class="plan" aria-labelledby="plan-titel">
+  <div class="vorspann">
+    <h2 id="plan-titel">Hinter dem Kombi geht ein Kabel nach vorne</h2>
+    <p>Die Sensorbox sammelt alles ein und schickt es über eine Datenleitung ans Display. Strom und Drehzahl kommen aus dem Stecker, der frei wird.</p>
+  </div>
+  <div class="planbild">
+  <svg viewBox="0 0 1120 320" role="img" aria-label="Stecker vom Drehzahlmesser, GPS und Temperaturfühler gehen in die Sensorbox. Von dort führt ein Kabel zum Display, das Display macht ein WLAN fürs Handy.">
+    <g class="draht"><path d="M264 56h72a24 24 0 0 1 24 24v56a24 24 0 0 0 24 24h48"/><path d="M264 160h168"/><path d="M264 264h72a24 24 0 0 0 24-24v-56a24 24 0 0 1 24-24h48"/></g>
+    <path class="haupt" d="M624 160h136"/>
+    <path class="funk" d="M920 160h56"/>
+    <g class="feld"><rect x="1" y="20" width="263" height="72" rx="8"/><rect x="1" y="124" width="263" height="72" rx="8"/><rect x="1" y="228" width="263" height="72" rx="8"/><rect x="432" y="100" width="192" height="120" rx="8"/><rect x="976" y="100" width="72" height="120" rx="12"/></g>
+    <circle class="scheibe" cx="840" cy="160" r="80"/><path class="ring" d="M792 208a68 68 0 0 1-9-84"/>
+    <g class="wort"><text x="20" y="52">Stecker vom Drehzahlmesser</text><text x="20" y="156">GPS</text><text x="20" y="260">Drei Fühler</text><text x="528" y="156" text-anchor="middle">Sensorbox</text><text class="aufdunkel" x="840" y="156" text-anchor="middle">Display</text><text x="1012" y="248" text-anchor="middle">Handy</text></g>
+    <g class="neben"><text x="20" y="74">12 V Zündung und Drehzahl</text><text x="20" y="178">Tempo, Uhrzeit, Ort, Höhe</text><text x="20" y="282">innen, außen, Öl</text><text x="528" y="178" text-anchor="middle">ESP32-C3</text><text class="aufdunkel" x="840" y="178" text-anchor="middle">ESP32-S3</text><text x="692" y="144" text-anchor="middle">ein Kabel</text><text x="948" y="144" text-anchor="middle">WLAN</text></g>
+  </svg>
+  </div>
+</section>
+
+<section class="nachbauen" id="nachbauen" aria-labelledby="nach-titel">
+  <div class="vorspann">
+    <h2 id="nach-titel">Teile für rund 110 Euro</h2>
+    <p>Preise vom Dezember 2026. Dazu kommen Sicherung, Kleinteile und etwa 60 Gramm PETG. Der Fühler fürs Öl ist noch nicht ausgesucht.</p>
+    <img src="bilder/teile-06.webp" width="1131" height="533" loading="lazy" alt="Ring, Display, Halter, Technikbox und Deckel in Einzelteilen">
+  </div>
+  <div>
+    <table>
+      <tbody>
+        <tr><th scope="row">Waveshare ESP32-S3-LCD-2.8C, ohne Touch</th><td>51 €</td></tr>
+        <tr><th scope="row">GPS-Modul mit u-blox-Protokoll</th><td>20 €</td></tr>
+        <tr><th scope="row">Zwei ESP32-C3 SuperMini, einer als Reserve</th><td>10 €</td></tr>
+        <tr><th scope="row">Zwei Temperaturfühler DS18B20, innen und außen</th><td>10 €</td></tr>
+        <tr><th scope="row">Steckbrett und Kabel für den Tisch</th><td>11 €</td></tr>
+        <tr><th scope="row">Spannungswandler und Optokoppler</th><td>5 €</td></tr>
+      </tbody>
+    </table>
+    <ul class="wege">
+      <li><a href="https://github.com/Lndr2501/kuckuck/tree/main/emulator">Ohne Hardware anfangen<span>Der Prüfstand führt die Firmware samt fahrendem W124 am Rechner aus</span></a></li>
+      <li><a href="https://github.com/Lndr2501/kuckuck/tree/main/halter">3D-Modelle laden<span>STL, STEP, Blender und eine fertige Datei für Bambu Studio</span></a></li>
+      <li><a href="https://github.com/Lndr2501/kuckuck/blob/main/docs/einbau.md">Einbau lesen<span>Schritte, Stecker und was du vorher messen musst</span></a></li>
+    </ul>
+  </div>
+</section>
+
+<section class="mitmachen" id="mitmachen" aria-labelledby="mit-titel">
+  <div class="vorspann">
+    <h2 id="mit-titel">Hast du einen W124 offen?</h2>
+    <p>Dann weißt du vielleicht schon, was hier noch fehlt. Programmieren musst du dafür nicht, ein Foto oder ein Maß reicht. Deutsch und Englisch sind beide gut.</p>
+    <div class="knoepfe">
+      <a class="knopf dunkel" href="https://github.com/Lndr2501/kuckuck/issues/new/choose">Etwas beitragen</a>
+      <a class="knopf" href="https://github.com/Lndr2501/kuckuck/discussions">Fragen und mitreden</a>
+    </div>
+  </div>
+  <ol>
+    <li><b>Maße vom Blech</b> Der Halter ist aus Fotos gerechnet. Die Schablone zum Ausdrucken zeigt, ob die Löcher stimmen.</li>
+    <li><b>Der dreipolige Stecker</b> Welches Gegenstück passt hinter dem Drehzahlmesser? Die Teilenummer fehlt.</li>
+    <li><b>Das Drehzahlsignal</b> 5 oder 12 Volt? Bisher gibt es dazu nur Hörensagen.</li>
+    <li><b>Andere W124</b> Vierzylinder, Diesel, Automatik, spätere Baujahre. Was ist dort anders?</li>
+  </ol>
+</section>
+
+</div>
+</main>
+
+<footer>
+  <div>
+    <p class="name">Warum Kuckuck?</p>
+    <p>Der Kuckuck legt sein Ei ins fremde Nest. Hier zieht ein fremdes Display ins Original-Kombi ein, und zwar genau dort, wo vorher die Uhr war.</p>
+  </div>
+  <div>
+    <p>Hobbyprojekt, unabhängig von Mercedes-Benz. Das Tempo im Display kommt vom GPS und ersetzt den Tacho nicht. Nachbau auf eigene Verantwortung.</p>
+    <p><a href="https://github.com/Lndr2501/kuckuck">GitHub</a> <a href="https://github.com/Lndr2501/kuckuck/blob/main/README.en.md">English</a> <a href="https://github.com/Lndr2501/kuckuck/blob/main/LICENSE">MIT-Lizenz</a></p>
+  </div>
+</footer>
+<script src="seite.js"></script>
+</body>
+</html>

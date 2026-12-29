@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>W124 Tischtest</title>
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#f4f4f1,#161718);--ink:light-dark(#17181a,#f0f0ec);--dim:light-dark(#5c6064,#a9adb0);--line:light-dark(#c4c8ca,#44484c);--karte:light-dark(#fff,#1e2022);--rot:light-dark(#b3200f,#ff7a68);--gruen:light-dark(#0a6d34,#4fcb80);--akzent:light-dark(#a85a00,#ffb02e)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.5 Barlow,"DIN Alternate",Arial,sans-serif}
+main{max-width:1080px;margin:auto;padding:24px clamp(16px,4vw,40px) 56px}
+h1{font-size:28px;line-height:1.15;margin:0}h2{font-size:20px;line-height:1.2;margin:0 0 12px}
+p{margin:0 0 12px;max-width:65ch}
+.kopf{display:flex;flex-wrap:wrap;gap:4px 20px;align-items:baseline;justify-content:space-between;margin-bottom:24px}
+#lage{color:var(--dim)}
+.oben{display:grid;grid-template-columns:minmax(0,1fr) minmax(300px,400px);gap:32px 48px;align-items:start}
+.display{position:sticky;top:16px;text-align:center}
+.ring{width:min(100%,520px);aspect-ratio:1;margin:auto;border-radius:50%;background:#26282a;padding:2%;box-shadow:inset 0 0 0 1px #4a4d50}
+.ring img{display:block;width:100%;height:100%;border-radius:50%;background:#000}
+#meldung{white-space:pre-line;margin:16px auto 0;color:var(--rot);font-weight:600;text-align:left;max-width:520px;overflow-wrap:anywhere}#meldung:empty{display:none}
+section{border-top:1px solid var(--line);padding:18px 0}section:first-child{border-top:0;padding-top:0}
+.zeile{display:flex;gap:12px;align-items:center;justify-content:space-between}
+.zeile output{font:600 24px/1 Barlow,Arial,sans-serif;font-variant-numeric:tabular-nums}
+input[type=range]{width:100%;height:44px;margin:0;accent-color:var(--akzent)}
+button{font:600 16px/1.2 Barlow,Arial,sans-serif;color:var(--ink);background:var(--karte);border:1px solid var(--line);border-radius:6px;min-height:44px;padding:8px 16px;cursor:pointer}
+button:hover{border-color:var(--ink)}button:disabled{opacity:.55;cursor:default}
+:focus-visible{outline:3px solid var(--akzent);outline-offset:2px}
+.knoepfe{display:flex;flex-wrap:wrap;gap:8px}
+.ab{color:var(--rot)}
+#ergebnis{list-style:none;padding:0;margin:12px 0 0}#ergebnis li{padding:6px 0}#ergebnis b{color:var(--gruen)}#ergebnis .nein b{color:var(--rot)}
+.unten{margin-top:32px;border-top:1px solid var(--line);padding-top:24px}
+.anleitung{padding-left:22px;margin:0 0 24px;max-width:65ch}.anleitung li{padding:3px 0}
+summary{cursor:pointer;font-weight:600;min-height:44px;display:flex;align-items:center}summary::before{content:"+";width:22px}details[open] summary::before{content:"–"}
+pre{margin:0 0 12px;height:260px;overflow:auto;background:var(--karte);border:1px solid var(--line);border-radius:6px;padding:12px;font:13px/1.5 ui-monospace,Menlo,monospace;white-space:pre-wrap;overflow-wrap:anywhere}
+@media(max-width:800px){.oben{grid-template-columns:minmax(0,1fr)}.display{position:static}.ring{width:min(100%,400px)}}
+</style></head><body><main>
+<div class="kopf"><h1>W124 Tischtest</h1><span id="lage" role="status">verbindet …</span></div>
+<div class="oben">
+  <div class="display"><div class="ring"><img id="bild" alt="Virtuelles Display" hidden></div><div id="meldung" role="alert"></div></div>
+  <div>
+    <section data-f="t1"></section>
+    <section data-f="t2"></section>
+    <section><div class="zeile"><h2 style="margin:0">Kabel zwischen den ESPs</h2><button id="kabel">Trennen</button></div></section>
+    <section><h2>Neu starten</h2><div class="knoepfe"><button data-neu="display">Display</button><button data-neu="sensor">Sensor-ESP</button><button data-neu="">Alles auf Anfang</button></div></section>
+    <section><h2>Tests</h2><button id="test">Alle Tests laufen lassen</button><ul id="ergebnis" aria-live="polite"></ul></section>
+  </div>
+</div>
+<div class="unten">
+  <p><a href="/" style="color:inherit">Zum ganzen Auto</a></p>
+  <h2>So geht’s</h2>
+  <ol class="anleitung">
+    <li>Zieh an einem Temperatur-Regler. Nach höchstens 5 Sekunden zeigt das Display den neuen Wert, weil der ESP so lange zum Messen braucht.</li>
+    <li>Zieh einen Sensor ab oder trenn das Kabel. Nach einigen Sekunden steht auf dem Display „--“.</li>
+    <li>Neuer Programmcode erscheint von selbst, sobald er gebaut ist. Du musst nichts neu laden.</li>
+  </ol>
+  <p>Hier läuft dieselbe Datei, die später auf die echten ESPs kommt. Farben, Helligkeit, Strom und Funk zeigt erst das echte Board.</p>
+  <details><summary>Ausgabe Display-ESP</summary><pre id="k-display"></pre></details>
+  <details><summary>Ausgabe Sensor-ESP</summary><pre id="k-sensor"></pre></details>
+</div>
+</main>
+<script>
+const $=s=>document.querySelector(s),zahl=v=>v.toLocaleString('de-DE',{minimumFractionDigits:1,maximumFractionDigits:1})+' °C';
+let stand={},bildNr=-1,hinweis='',hinweisBis=0;
+async function post(pfad,x){
+  try{const r=await(await fetch(pfad,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(x)})).json();
+    if(!r.ok&&r.fehler){hinweis=r.fehler;hinweisBis=Date.now()+6000}return r}
+  catch{hinweis='Der Prüfstand ist nicht erreichbar.';hinweisBis=Date.now()+6000;return{ok:false}}
+}
+const tun=x=>post('api/tun',x);
+const fuehler={};
+document.querySelectorAll('[data-f]').forEach((s,i)=>{
+  const t=s.dataset.f,n=i+1;
+  s.innerHTML=`<div class="zeile"><h2 style="margin:0" id="h${n}">Sensor ${n}</h2><output for="r${n}"></output></div><input type="range" id="r${n}" aria-labelledby="h${n}" min="-30" max="60" step="0.5"><button>Abziehen</button>`;
+  const r=s.querySelector('input'),o=s.querySelector('output'),b=s.querySelector('button');
+  let zuletzt=0,uhr;
+  const f=fuehler[t]={zeige(z){
+    if(Date.now()-zuletzt>1500)r.value=z.temperatur;
+    f.steckt=z.gesteckt;o.textContent=z.gesteckt?zahl(+r.value):'abgezogen';o.classList.toggle('ab',!z.gesteckt);
+    r.disabled=!z.gesteckt;b.textContent=z.gesteckt?'Abziehen':'Anstecken'}};
+  r.oninput=()=>{zuletzt=Date.now();o.textContent=zahl(+r.value);clearTimeout(uhr);uhr=setTimeout(()=>tun({setze:'sensor.'+t,eingabe:'temperatur='+r.value}),120)};
+  b.onclick=()=>tun({setze:'sensor.'+t,eingabe:f.steckt?'abziehen':'stecken'});
+});
+$('#kabel').onclick=()=>tun({leitung:stand.kabel?'trennen':'verbinden'});
+document.querySelectorAll('[data-neu]').forEach(b=>b.onclick=()=>tun(b.dataset.neu?{neustart:b.dataset.neu}:{neu:true}));
+$('#test').onclick=async()=>{
+  const b=$('#test'),l=$('#ergebnis');b.disabled=true;b.textContent='Tests laufen, etwa 15 Sekunden …';l.replaceChildren();
+  const r=await post('api/test',{});
+  for(const t of r.tests||[]){const e=document.createElement('li'),k=document.createElement('b');k.textContent=t.ok?'Bestanden: ':'Fehler: ';e.className=t.ok?'':'nein';e.append(k,t.name||t.datei);
+    if(!t.ok)e.append(' – '+[].concat(typeof t.fehler==='string'?t.fehler:t.fehler?.fehler||'',t.warnungen||[]).join(' '));l.append(e)}
+  b.disabled=false;b.textContent='Alle Tests laufen lassen';
+};
+function konsole(n){
+  const p=$('#k-'+n);if(!p.parentElement.open)return;
+  const t=(stand.konsole?.[n]||[]).map(z=>z[1]).join('\n');
+  if(p.textContent===t)return;const unten=p.scrollTop+p.clientHeight>p.scrollHeight-30;p.textContent=t;if(unten)p.scrollTop=p.scrollHeight;
+}
+async function hole(){
+  if(!document.hidden)try{
+    stand=await(await fetch('api/stand')).json();
+    const a=stand.anzeige;
+    $('#lage').textContent=stand.laeuft?`läuft${stand.tempo&&stand.tempo<.9?', aber langsamer als echt ('+Math.round(stand.tempo*100)+' %)':' in Echtzeit'}`:stand.fehler?'steht':'startet …';
+    const m=[];if(Date.now()<hinweisBis)m.push(hinweis);if(stand.fehler)m.push(stand.fehler);
+    if(stand.laeuft&&stand.zeit_ms>1500)m.push(...(a?.fehler||[]));m.push(...(stand.warnungen||[]));
+    const text=m.join('\n');if($('#meldung').textContent!==text)$('#meldung').textContent=text;
+    for(const t in fuehler)if(stand.fuehler?.[t])fuehler[t].zeige(stand.fuehler[t]);
+    $('#kabel').textContent=stand.kabel===false?'Verbinden':'Trennen';
+    if(stand.bild_nr&&stand.bild_nr!==bildNr){bildNr=stand.bild_nr;$('#bild').src='api/bild.png?-'+bildNr;$('#bild').hidden=false}
+    konsole('display');konsole('sensor');
+  }catch{$('#lage').textContent='keine Verbindung zum Prüfstand'}
+  setTimeout(hole,250);
+}
+hole();
+</script></body></html>

@@ -1,0 +1,40 @@
+name: Prüfstand
+on:
+  push:
+    branches: [main]
+    paths: ["firmware/**", "emulator/**", "tests/**", ".github/workflows/pruefen.yml"]
+  pull_request:
+    paths: ["firmware/**", "emulator/**", "tests/**", ".github/workflows/pruefen.yml"]
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  fahrtenbuch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: bash tests/fahrt/lauf.sh
+  fahren:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    strategy:
+      fail-fast: false
+      matrix:
+        include:
+          - brett: w124
+            szenarien: szenarien
+          - brett: auto
+            szenarien: szenarien-auto
+    defaults:
+      run:
+        working-directory: emulator
+    steps:
+      - uses: actions/checkout@v7
+      - run: ./einrichten.sh
+      - run: bin/labor bauen --brett bretter/${{ matrix.brett }}.toml
+      - run: bin/labor test --brett bretter/${{ matrix.brett }}.toml ${{ matrix.szenarien }}/*.toml
+      - uses: actions/upload-artifact@v7
+        if: failure()
+        with:
+          name: lauf-${{ matrix.brett }}
+          path: emulator/lauf

@@ -1,0 +1,75 @@
+name = "Sport und Reise passen zu jedem Zifferblatt"
+[[schritt]]
+warte_auf = "GANG 3"
+chip = "display"
+ms = 25000
+[[schritt]]
+auto = "runde=23"
+[[schritt]]
+laufe = 7000
+[[schritt]]
+warte_auf = "SEITE sport"
+chip = "display"
+ms = 7000
+[[schritt]]
+laufe = 1500
+[[schritt]]
+handy = "tag werk"
+[[schritt]]
+handy = "blatt zeiger"
+[[schritt]]
+laufe = 200
+[[schritt]]
+bild = "../lauf/auto/sport_zeiger.png"
+sichtbar = true
+[[schritt]]
+handy = "tag bernstein"
+[[schritt]]
+handy = "blatt balken"
+[[schritt]]
+laufe = 200
+[[schritt]]
+bild = "../lauf/auto/sport_balken.png"
+sichtbar = true
+[[schritt]]
+handy = "tag tabak"
+[[schritt]]
+handy = "blatt ruhe"
+[[schritt]]
+laufe = 200
+[[schritt]]
+bild = "../lauf/auto/sport_ruhe.png"
+sichtbar = true
+[[schritt]]
+warte_auf = "SEITE reise"
+chip = "display"
+ms = 45000
+[[schritt]]
+laufe = 700
+[[schritt]]
+handy = "tag werk"
+[[schritt]]
+handy = "blatt zeiger"
+[[schritt]]
+laufe = 200
+[[schritt]]
+bild = "../lauf/auto/reise_zeiger.png"
+sichtbar = true
+[[schritt]]
+handy = "tag bernstein"
+[[schritt]]
+handy = "blatt balken"
+[[schritt]]
+laufe = 200
+[[schritt]]
+bild = "../lauf/auto/reise_balken.png"
+sichtbar = true
+[[schritt]]
+handy = "tag tabak"
+[[schritt]]
+handy = "blatt ruhe"
+[[schritt]]
+laufe = 200
+[[schritt]]
+bild = "../lauf/auto/reise_ruhe.png"
+sichtbar = true

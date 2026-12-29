@@ -1,0 +1,11 @@
+# Der erste Abend mit echten Teilen: Sensorbox mit der Autosoftware, nur die
+# zwei Temperaturfühler dran. Kein GPS, kein Display, kein Drehzahlsignal.
+
+[chip.sensor]
+typ = "esp32c3"
+firmware = "../../firmware/auto-sensor"
+bauteile = { board = "supermini" }
+einwire = [
+  { name = "t1", pin = 10, nummer = 2 },
+  { name = "t2", pin = 10, nummer = 1 },
+]

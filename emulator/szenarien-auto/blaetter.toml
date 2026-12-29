@@ -1,0 +1,49 @@
+name = "Vier Zifferblätter, am Handy umschaltbar"
+[[schritt]]
+warte_auf = "GANG 3"
+chip = "display"
+ms = 25000
+[[schritt]]
+laufe = 1200
+[[schritt]]
+handy = "tag tabak"
+[[schritt]]
+handy = "blatt klassik"
+[[schritt]]
+laufe = 300
+[[schritt]]
+bild = "../lauf/auto/blatt_klassik.png"
+sichtbar = true
+[[schritt]]
+handy = "tag werk"
+[[schritt]]
+handy = "blatt zeiger"
+[[schritt]]
+laufe = 300
+[[schritt]]
+bild = "../lauf/auto/blatt_zeiger.png"
+sichtbar = true
+[[schritt]]
+handy = "tag bernstein"
+[[schritt]]
+handy = "blatt balken"
+[[schritt]]
+laufe = 300
+[[schritt]]
+bild = "../lauf/auto/blatt_balken.png"
+sichtbar = true
+[[schritt]]
+handy = "tag tabak"
+[[schritt]]
+handy = "blatt ruhe"
+[[schritt]]
+laufe = 300
+[[schritt]]
+bild = "../lauf/auto/blatt_ruhe.png"
+sichtbar = true
+[[schritt]]
+handy = "blatt gibtsnicht"
+[[schritt]]
+warte_auf = "UNBEKANNT blatt"
+chip = "display"
+ms = 500

@@ -1,0 +1,20 @@
+name = "Reset-Taste am Display: Bild und Werte kommen zurück"
+
+[[schritt]]
+warte_auf = "ZEIGT 0"
+chip = "display"
+[[schritt]]
+neustart = "display"
+[[schritt]]
+warte_auf = "BEREIT"
+chip = "display"
+ms = 2000
+[[schritt]]
+warte_auf = "ZEIGT 1"
+chip = "display"
+ms = 6000
+[[schritt]]
+laufe = 100
+[[schritt]]
+bild = "../lauf/neustart.png"
+sichtbar = true

@@ -1,0 +1,37 @@
+# Das Auto: Sensorbox und Display mit der Firmware für den Einbau. [auto] ist
+# ein virtueller W124, der die Fühler mit echten Signalen versorgt.
+
+[chip.sensor]
+typ = "esp32c3"
+firmware = "../../firmware/auto-sensor"
+bauteile = { board = "supermini" }
+# In dieser Reihenfolge findet die Adresssuche die Fühler: innen, außen, Öl.
+einwire = [
+  { name = "innen", pin = 10, nummer = 4 },
+  { name = "aussen", pin = 10, nummer = 2 },
+  { name = "oel", pin = 10, nummer = 1 },
+]
+
+[chip.display]
+typ = "esp32s3"
+firmware = "../../firmware/auto-display"
+schalter = ["--psram-size", "8M"]
+# WLAN fürs Handy. Das Passwort stellt das virtuelle Auto beim Start ein.
+web = [80, "pruefstand"]
+bauteile = { board = "waveshare28c" }
+
+[leitung]
+a = "sensor"
+a_tx = 3
+a_rx = 4
+b = "display"
+b_tx = 43
+b_rx = 44
+
+[auto]
+sensor = "sensor"
+display = "display"
+gps_tx = 21
+gps_rx = 20
+zuendung = 5
+batterie = 0

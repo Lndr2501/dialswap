@@ -1,0 +1,22 @@
+name = "Ohne Handy zeigt das Display bei Motor aus den Code fürs WLAN, beim Fahren nicht"
+[[schritt]]
+laufe = 1500
+[[schritt]]
+handy = "wlan anderespasswort"
+[[schritt]]
+auto = "motor=0"
+[[schritt]]
+warte_auf = "SEITE handy"
+chip = "display"
+ms = 9000
+[[schritt]]
+laufe = 700
+[[schritt]]
+bild = "../lauf/auto/handy_wlan.png"
+sichtbar = true
+[[schritt]]
+auto = "motor=1"
+[[schritt]]
+warte_auf = "SEITE uebersicht"
+chip = "display"
+ms = 3000

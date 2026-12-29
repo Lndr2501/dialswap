@@ -1,0 +1,20 @@
+name = "GPS startet neu und überhört einen Befehl, das Tempo kommt trotzdem wieder"
+[[schritt]]
+warte_auf = "GPS hat Empfang"
+chip = "sensor"
+ms = 8000
+[[schritt]]
+auto = "gps_neu=1"
+[[schritt]]
+warte_auf = "GPS verstummt"
+chip = "sensor"
+ms = 6000
+[[schritt]]
+warte_auf = "GPS hat Empfang"
+chip = "sensor"
+ms = 8000
+[[schritt]]
+laufe = 12000
+[[schritt]]
+stimmt = "v"
+toleranz = 3

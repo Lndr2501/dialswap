@@ -1,0 +1,31 @@
+name = "Fühler im Betrieb abgezogen: kein falscher Wert, der andere misst weiter"
+
+[[schritt]]
+warte_auf = "ZEIGT 1"
+chip = "display"
+[[schritt]]
+setze = "sensor.t2"
+eingabe = "abziehen"
+[[schritt]]
+warte_auf = "VERALTET 1"
+chip = "display"
+ms = 9000
+[[schritt]]
+nicht = "ZEIGT 1 0.0"
+chip = "display"
+[[schritt]]
+warte_auf = "ZEIGT 0"
+chip = "display"
+ms = 5000
+[[schritt]]
+laufe = 100
+[[schritt]]
+bild = "../lauf/fuehler_ab.png"
+sichtbar = true
+[[schritt]]
+setze = "sensor.t2"
+eingabe = "stecken"
+[[schritt]]
+warte_auf = "ZEIGT 1 20.0"
+chip = "display"
+ms = 6000

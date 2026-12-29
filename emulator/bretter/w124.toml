@@ -1,0 +1,26 @@
+# Das Brett: welche Chips, was an ihren Pins hängt, wer mit wem spricht.
+# Pins wie in ../../docs/hardware.md. Pfade gelten ab diesem Ordner.
+
+[chip.sensor]
+typ = "esp32c3"
+firmware = "../../firmware/tischtest-c3"
+bauteile = { board = "supermini" }
+# Die Adresssuche findet Nummer 2 zuerst. So ist t1 auch „Sensor 1“ (T0).
+einwire = [
+  { name = "t1", pin = 10, nummer = 2 },
+  { name = "t2", pin = 10, nummer = 1 },
+]
+
+[chip.display]
+typ = "esp32s3"
+firmware = "../../firmware/tischtest-s3"
+schalter = ["--psram-size", "8M"]
+bauteile = { board = "waveshare28c" }
+
+[leitung]
+a = "sensor"
+a_tx = 3
+a_rx = 4
+b = "display"
+b_tx = 43
+b_rx = 44

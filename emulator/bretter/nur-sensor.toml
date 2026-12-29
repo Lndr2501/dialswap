@@ -1,0 +1,12 @@
+# Das Brett: welche Chips, was an ihren Pins hängt, wer mit wem spricht.
+# Pins wie in ../../docs/hardware.md. Pfade gelten ab diesem Ordner.
+
+[chip.sensor]
+typ = "esp32c3"
+firmware = "../../firmware/tischtest-c3"
+bauteile = { board = "supermini" }
+einwire = [
+  { name = "t1", pin = 10, nummer = 2 },
+  { name = "t2", pin = 10, nummer = 1 },
+]
+

@@ -1,0 +1,47 @@
+name = "Das Handy verbindet sich mit dem Display, sieht die Werte und stellt nur im Stand etwas ein"
+[[schritt]]
+auto = "motor=0"
+[[schritt]]
+warte_auf = "SEITE handy"
+chip = "display"
+ms = 9000
+[[schritt]]
+warte_auf = "HANDY 1 im WLAN"
+chip = "display"
+ms = 9000
+[[schritt]]
+laufe = 400
+[[schritt]]
+bild = "../lauf/auto/handy_seite.png"
+sichtbar = true
+[[schritt]]
+hole = "/"
+enthaelt = "</html>"
+[[schritt]]
+hole = "/w"
+enthaelt = '"seite":"handy"'
+[[schritt]]
+warte_auf = "SEITE uebersicht"
+chip = "display"
+ms = 3000
+[[schritt]]
+hole = "/b"
+schicke = "tag hell"
+enthaelt = "200 OK"
+[[schritt]]
+hole = "/w"
+enthaelt = '"tag":"hell"'
+[[schritt]]
+hole = "/b"
+schicke = "tag gibtsnicht"
+enthaelt = "400"
+[[schritt]]
+auto = "motor=1"
+[[schritt]]
+warte_auf = "GANG 1"
+chip = "display"
+ms = 15000
+[[schritt]]
+hole = "/b"
+schicke = "tag tabak"
+enthaelt = "nur im Stand"

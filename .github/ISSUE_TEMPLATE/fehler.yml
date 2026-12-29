@@ -1,0 +1,24 @@
+name: Fehler / bug
+description: Etwas geht nicht / something does not work
+labels: ["bug"]
+body:
+  - type: textarea
+    id: was
+    attributes:
+      label: "Was passiert, und was sollte passieren? / What happens, what should happen?"
+    validations:
+      required: true
+  - type: dropdown
+    id: wo
+    attributes:
+      label: "Wo? / Where?"
+      options:
+        - "im Prüfstand / test bench"
+        - "auf echten Boards / real boards"
+        - "im Auto / in the car"
+        - "Druckteile / printed parts"
+        - "Webseite oder Doku / website or docs"
+  - type: textarea
+    id: ausgabe
+    attributes:
+      label: "Ausgabe oder Bild / output or picture"

@@ -1,0 +1,10 @@
+# Virtuelle Bauteile: je ein .wasm-Modul, das esp-emu im selben Prozess lädt.
+[workspace]
+members = ["supermini", "waveshare28c"]
+resolver = "2"
+
+[profile.release]
+opt-level = 3
+lto = true
+strip = true
+panic = "abort"

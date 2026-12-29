@@ -1,0 +1,28 @@
+name: Mein W124 / my W124
+description: Maße, Fotos, Stecker, Messwerte von deinem Auto / measurements, photos, connectors
+labels: ["vom Auto"]
+body:
+  - type: markdown
+    attributes:
+      value: "Bitte Kennzeichen und Fahrgestellnummer aus Fotos rausschneiden, alles hier ist öffentlich. / Please crop out plates and VIN, everything here is public."
+  - type: input
+    id: auto
+    attributes:
+      label: "Modell, Baujahr, Motor / model, year, engine"
+      placeholder: "300E, 1987, M103, Schaltgetriebe"
+    validations:
+      required: true
+  - type: textarea
+    id: was
+    attributes:
+      label: "Was hast du gesehen oder gemessen? / What did you see or measure?"
+    validations:
+      required: true
+  - type: dropdown
+    id: sicher
+    attributes:
+      label: "Wie sicher? / How sure?"
+      options:
+        - "selbst gemessen / measured"
+        - "gesehen oder abgelesen / seen"
+        - "gehört oder gelesen / heard or read"

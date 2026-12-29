@@ -1,0 +1,76 @@
+name = "Einstellungen und Kilometer überstehen das Ausschalten"
+[[schritt]]
+warte_auf = "GANG 3"
+chip = "display"
+ms = 25000
+[[schritt]]
+handy = "seite kompass"
+[[schritt]]
+handy = "nacht digital80"
+[[schritt]]
+laufe = 500
+[[schritt]]
+bild = "../lauf/auto/kompass.png"
+sichtbar = true
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+auto = "bremse=1"
+[[schritt]]
+laufe = 12000
+[[schritt]]
+pruefe = "display.werte"
+feld = "v"
+min = 0
+max = 0
+[[schritt]]
+neustart = "display"
+[[schritt]]
+warte_auf = "BEREIT"
+chip = "display"
+ms = 5000
+[[schritt]]
+laufe = 2500
+[[schritt]]
+pruefe = "display.werte"
+feld = "seite"
+min = 6
+max = 6
+[[schritt]]
+pruefe = "display.werte"
+feld = "nacht"
+min = 3
+max = 3
+[[schritt]]
+pruefe = "display.werte"
+feld = "km"
+min = 312.42
+max = 312.7
+[[schritt]]
+neustart = "sensor"
+[[schritt]]
+warte_auf = "GPS gefunden"
+chip = "sensor"
+ms = 9000
+[[schritt]]
+laufe = 1500
+[[schritt]]
+stimmt = "v"
+toleranz = 0.5
+[[schritt]]
+stimmt = "rpm"
+toleranz = 60
+[[schritt]]
+handy = "seite auto"
+[[schritt]]
+auto = "probefahrt=1"
+[[schritt]]
+warte_auf = "GANG 1"
+chip = "display"
+ms = 12000
+[[schritt]]
+laufe = 1000
+[[schritt]]
+stimmt = "v"
+# WERTE ist bis zu 0,5 s alt, bei 0,2 g sind das 3,5 km/h.
+toleranz = 5

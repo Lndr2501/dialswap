@@ -1,0 +1,25 @@
+name = "Erster Abend: nur Board und Fühler, die Werte stehen am USB"
+[[schritt]]
+warte_auf = "BOX BEREIT"
+chip = "sensor"
+ms = 5000
+[[schritt]]
+warte_auf = "TEMP 0"
+chip = "sensor"
+ms = 8000
+[[schritt]]
+warte_auf = "TEMP 1"
+chip = "sensor"
+ms = 8000
+[[schritt]]
+setze = "sensor.t1"
+eingabe = "temperatur=31.5"
+[[schritt]]
+warte_auf = " 31.5"
+chip = "sensor"
+ms = 12000
+[[schritt]]
+laufe = 20000
+[[schritt]]
+nicht = "Guru"
+chip = "sensor"

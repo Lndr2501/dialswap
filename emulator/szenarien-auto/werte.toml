@@ -1,0 +1,106 @@
+name = "Das Display weiß beim Fahren, was am Auto los ist"
+[[schritt]]
+warte_auf = "GPS gefunden"
+chip = "sensor"
+ms = 8000
+[[schritt]]
+warte_auf = "LAGE geeicht"
+chip = "display"
+ms = 10000
+[[schritt]]
+laufe = 6000
+[[schritt]]
+stimmt = "v"
+toleranz = 0.1
+[[schritt]]
+stimmt = "rpm"
+toleranz = 60
+[[schritt]]
+stimmt = "volt"
+toleranz = 0.2
+[[schritt]]
+warte_auf = "GANG 3"
+chip = "display"
+ms = 15000
+[[schritt]]
+laufe = 1500
+[[schritt]]
+stimmt = "v"
+toleranz = 3
+[[schritt]]
+stimmt = "rpm"
+toleranz = 150
+[[schritt]]
+stimmt = "laengs"
+toleranz = 0.06
+[[schritt]]
+stimmt = "quer"
+toleranz = 0.05
+[[schritt]]
+stimmt = "volt"
+toleranz = 0.2
+[[schritt]]
+stimmt = "aussen"
+toleranz = 0.5
+[[schritt]]
+stimmt = "oel"
+toleranz = 1.0
+[[schritt]]
+stimmt = "kurs"
+toleranz = 3
+[[schritt]]
+stimmt = "hoehe"
+toleranz = 4
+[[schritt]]
+stimmt = "steig"
+toleranz = 1.5
+[[schritt]]
+auto = "runde=60"
+[[schritt]]
+laufe = 12000
+[[schritt]]
+stimmt = "v"
+toleranz = 3
+[[schritt]]
+stimmt = "rpm"
+toleranz = 150
+[[schritt]]
+stimmt = "laengs"
+toleranz = 0.06
+[[schritt]]
+stimmt = "quer"
+toleranz = 0.05
+[[schritt]]
+stimmt = "volt"
+toleranz = 0.2
+[[schritt]]
+stimmt = "aussen"
+toleranz = 0.5
+[[schritt]]
+stimmt = "oel"
+toleranz = 1.0
+[[schritt]]
+stimmt = "kurs"
+toleranz = 4
+[[schritt]]
+stimmt = "hoehe"
+toleranz = 4
+[[schritt]]
+auto = "runde=73"
+[[schritt]]
+laufe = 3800
+[[schritt]]
+pruefe = "display.werte"
+feld = "quer"
+min = 0.2
+[[schritt]]
+stimmt = "quer"
+toleranz = 0.15
+[[schritt]]
+bild = "../lauf/auto/kurve.png"
+sichtbar = true
+[[schritt]]
+pruefe = "display.werte"
+feld = "kaputt"
+min = 0
+max = 0

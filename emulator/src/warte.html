@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="de"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><meta name="theme-color" content="#201410">
+<title>W124 startet</title>
+<style>body{margin:0;height:100dvh;display:grid;place-content:center;gap:10px;padding:24px;box-sizing:border-box;text-align:center;background:#201410;color:#ab9a7a;font:500 20px/1.35 system-ui,sans-serif}b{color:#f4e8cc;font-size:30px;font-weight:600}</style></head>
+<body><b>Das Display startet</b><span id="t">Dauert 10 bis 20 Sekunden.</span>
+<script>
+// Nur im Prüfstand: fragt, bis der Webserver im Chip antwortet.
+const seit=Date.now();
+async function frage(){
+  try{if((await fetch('w',{cache:'no-store'})).ok)return location.reload()}catch{}
+  if(Date.now()-seit>4e4)document.getElementById('t').textContent='Es antwortet noch nicht. Ich versuche es weiter.';
+  setTimeout(frage,1000);
+}
+frage();
+</script></body></html>

@@ -1,0 +1,53 @@
+name = "Das Handy liest das Fahrtenbuch, benennt Orte und lädt die Tabelle"
+[[schritt]]
+warte_auf = "GANG 3"
+chip = "display"
+ms = 25000
+[[schritt]]
+laufe = 24000
+[[schritt]]
+hole = "/f"
+enthaelt = '"jetzt":[0,1798'
+[[schritt]]
+auto = "probefahrt=0"
+[[schritt]]
+auto = "bremse=1"
+[[schritt]]
+laufe = 9000
+[[schritt]]
+auto = "parken=900"
+[[schritt]]
+warte_auf = "FAHRT 1 gespeichert"
+chip = "display"
+ms = 5000
+[[schritt]]
+hole = "/f"
+enthaelt = '"jetzt":null,"liste":[[1,1798'
+[[schritt]]
+hole = "/b"
+schicke = "ort Zuhause|51.3|9.5"
+enthaelt = "200 OK"
+[[schritt]]
+hole = "/f"
+enthaelt = '{"orte":[["Zuhause",51.'
+[[schritt]]
+hole = "/fahrten.csv"
+enthaelt = "1;25.12.2026;14:20;"
+[[schritt]]
+hole = "/b"
+schicke = "blatt zeiger"
+enthaelt = "200 OK"
+[[schritt]]
+hole = "/w"
+enthaelt = '"blatt":"zeiger"'
+[[schritt]]
+hole = "/b"
+schicke = "fahrten loeschen"
+enthaelt = "200 OK"
+[[schritt]]
+warte_auf = "FAHRTEN geloescht"
+chip = "display"
+ms = 3000
+[[schritt]]
+hole = "/f"
+enthaelt = '"liste":[]'
