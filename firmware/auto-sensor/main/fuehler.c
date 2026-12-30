@@ -48,7 +48,8 @@ static void suche(onewire_bus_handle_t bus) {
 
 static onewire_bus_handle_t neuer_bus(void) {
   onewire_bus_handle_t bus;
-  onewire_bus_config_t bc = {.bus_gpio_num = PIN_EINWIRE};
+  // Innerer Pull-up nur, damit die Leitung ohne Fühler nicht in der Luft hängt. Die 4,7 kΩ braucht es trotzdem.
+  onewire_bus_config_t bc = {.bus_gpio_num = PIN_EINWIRE, .flags.en_pull_up = true};
   onewire_bus_rmt_config_t rc = {.max_rx_bytes = 10};
   ESP_ERROR_CHECK(onewire_new_bus_rmt(&bc, &rc, &bus));
   return bus;
@@ -62,7 +63,8 @@ static void aufgabe(void *x) {
     // Alle messen zugleich (0xCC = alle, 0x44 = messen).
     esp_err_t r = onewire_bus_reset(bus);
     if (r == ESP_OK) onewire_bus_write_bytes(bus, (uint8_t[]){0xCC, 0x44}, 2);
-    else if (r != ESP_ERR_NOT_FOUND) {
+    else if (r == ESP_ERR_NOT_FOUND) printf("FUEHLER keiner an der Leitung\n");
+    else {
       // Kurzschluss auf der Leitung: Danach hängt der Empfänger der Bibliothek fest, bis man ihn neu anlegt.
       printf("FUEHLER Leitung gestoert\n");
       for (int i = 0; i < PLAETZE; i++) if (geraet[i]) {

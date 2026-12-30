@@ -1,6 +1,6 @@
 # Technik
 
-Läuft im [Prüfstand](../emulator/README.md). Auf echten Boards ist noch nichts gelaufen.
+Läuft im [Prüfstand](../emulator/README.md). Auf einem echten ESP32-C3 startet das Programm der Sensorbox (30.12.2026), Fühler und Display sind auf echten Boards noch nicht getestet.
 
 ## Zwei Rechner
 
