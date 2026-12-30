@@ -1,6 +1,6 @@
 # Technik
 
-Läuft im [Prüfstand](../emulator/README.md). Auf einem echten ESP32-C3 läuft das Programm der Sensorbox mit einem Temperaturfühler (30.12.2026). Alles andere ist auf echten Boards noch nicht getestet.
+Läuft im [Prüfstand](../emulator/README.md). Auf einem echten ESP32-C3 läuft das Programm der Sensorbox mit zwei Temperaturfühlern (30.12.2026). Alles andere ist auf echten Boards noch nicht getestet.
 
 ## Zwei Rechner
 
