@@ -10,13 +10,13 @@ Wie ein Engine Swap, nur mit dem Instrument: Drehzahlmesser und Uhr raus, rundes
 
 ## Wie weit es ist
 
-Stand 29.12.2026. **Im Auto war noch nichts davon.**
+Stand 31.12.2026. **Im Auto war noch nichts davon.**
 
 | | |
 |---|---|
 | Software | fertig bis auf die Reifensensoren, läuft unverändert im [virtuellen Prüfstand](emulator/README.md) |
-| Echte Boards | bestellt, noch nichts aufgespielt |
-| Halter zum Drucken | konstruiert nach Fotos, noch nicht gedruckt und noch nicht am Auto gemessen |
+| Echte Boards | Sensorbox läuft auf einem ESP32-C3 mit zwei Temperaturfühlern, das Display fehlt noch |
+| Halter zum Drucken | konstruiert nach Fotos, flache Passprobe gedruckt, Halter noch nicht, am Auto noch nicht gemessen |
 | Einbau im Auto | offen |
 
 Wer jetzt nachbaut, baut mit. Die [offenen Punkte](#was-noch-fehlt) stehen unten.
