@@ -1,6 +1,6 @@
 # Halter fürs Display (statt Drehzahlmesser und Uhr)
 
-Stand 29.12.2026. Am Auto ist nichts gemessen oder probiert.
+Stand 2.1.2027. **Bitte noch nicht drucken:** Die Passprobe lag am ausgebauten Kombi (300E, Einheit 124 542 01 16). Das Lochbild stimmt untereinander auf etwa 0,5 mm, alles ist aber rund 3 % zu groß (Faktor 0,970 ± 0,003, aus Fotos mit Zollstock gerechnet). Öffnung also etwa 81,5 statt 84 mm. Korrigierte Dateien folgen, sobald drei Maße mit dem Messwerkzeug bestätigt sind.
 
 ## Dateien
 
@@ -46,7 +46,7 @@ Stand 29.12.2026. Am Auto ist nichts gemessen oder probiert.
   - Platten: 1 Passprobe (28 min, 10 g, zuerst drucken), 2 Halter + Stopfen (1:54 h, 41 g), 3 Ring (18 min, 5 g), 4 Technikbox (38 min, 14 g, nur wenn Platz ist).
   - Düse 260 °C, Bett 80 °C (Textured PEI), Fluss 0,98, höchstens 15 mm³/s, Lüfter 40–70 %, 80 mm/s außen, 140 mm/s innen, Gyroid.
   - Herkunft: Für den P2S gibt es in Bambu Studio kein eSUN-PETG-Profil. Grundlage ist `Generic PETG @BBL P2S`, Temperaturen aus eSUNs Datenblatt V2.0 (Juli 2025, dort Testdruck auf P1S mit 260/80), Fluss und Kühlung aus eSUNs Profil für andere Bambu-Drucker (Zweitquelle 3dhaber.com). Tempo selbst gewählt, unter eSUNs 150 mm/s.
-  - Geprüft: im echten Programm geöffnet, alle Platten ohne Warnung gesliced. Passprobe am 31.12.2026 gedruckt, Lochbild stimmt laut Foto auf 0,4 mm. Am Originalblech noch nicht geprüft, Halter und Ring noch nicht gedruckt. Filament vorher über 8 h bei 60 °C trocknen.
+  - Geprüft: im echten Programm geöffnet, alle Platten ohne Warnung gesliced. Passprobe am 31.12.2026 gedruckt, Lochbild stimmt laut Foto auf 0,4 mm. Am Kombi am 2.1.2027 angelegt: etwa 3 % zu groß, siehe oben. Halter und Ring noch nicht gedruckt. Filament vorher über 8 h bei 60 °C trocknen.
 - Schrauben: 4× M2×6 (Display, von hinten), 3× M2×8 (Ring, schneiden sich selbst ins PETG), dazu die Originalschrauben.
 - PETG wird ab etwa 75–80 °C weich. Verzieht sich der Halter im Sommer: gleiche Datei in ASA.
 - Die Warnlampen stecken in PETG-Hülsen statt in Blech. Sie dürfen nicht dauernd brennen. Vor dem Einbau prüfen, ob eine Lampe oder ein anderes Teil Masse übers Blech bekommt.
