@@ -14,7 +14,7 @@ Am ausgebauten Instrument (124 542 01 16) ist neben dem einen äußeren Stift �
 
 - **Masse kommt nicht über diesen Stecker.** Nimm ein braunes Kabel.
 - **Stecker am Kabelbaum:** Teilenummer 012 545 83 28, daneben LK 33155. Er hat runde Buchsen, zwei sind bestückt, die mittlere ist leer.
-- **Gegenstück gesucht.** Es braucht runde Stifte. 012 545 83 28 ist die Seite, die schon im Auto steckt, also nicht bestellen. A 013 545 12 28 ist wahrscheinlich ebenfalls ein Gehäuse für Buchsen.
+- **Gegenstück sehr wahrscheinlich gefunden, Steckprobe fehlt:** Gehäuse A 012 545 82 28 (Kostal 10400331540, Herth+Buss 50290652, [Händler](https://www.autoelektrik24.de/Steckverbinder/steckverbinder-stecker-connector-3-polig-mercedes-a-012-545-82-28-a0125458228.html)), dazu zwei Rundstifte 2,5 mm (Kostal RK 2,5). Am Originalsockel liegen die äußeren Stifte 10,9 mm auseinander (aus Fotos). 012 545 83 28 ist die Seite, die schon im Auto steckt, also nicht bestellen. A 013 545 12 28 ist wahrscheinlich ebenfalls ein Gehäuse für Buchsen.
 
 ## Drehzahlsignal TD
 

@@ -16,7 +16,7 @@ Stand 2.1.2027. **Im Auto war noch nichts davon.**
 |---|---|
 | Software | fertig bis auf die Reifensensoren, läuft unverändert im [virtuellen Prüfstand](emulator/README.md) |
 | Echte Boards | Sensorbox läuft auf einem ESP32-C3 mit zwei Temperaturfühlern, das Display fehlt noch |
-| Halter zum Drucken | Erste Passprobe am ausgebauten Kombi war rund 3 % zu groß. Korrigierte [Passprobe V2](halter/README.md) ist da, aber noch nicht gedruckt. **Halter bitte noch nicht drucken** |
+| Halter zum Drucken | Erste Passprobe am ausgebauten Kombi war rund 3 % zu groß. Alle Teile sind neu gebaut, die [Passprobe V3](halter/README.md) wartet auf den Druck. **Halter bitte noch nicht drucken** |
 | Einbau im Auto | offen |
 
 Wer jetzt nachbaut, baut mit. Die [offenen Punkte](#was-noch-fehlt) stehen unten.

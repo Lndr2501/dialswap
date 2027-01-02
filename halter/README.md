@@ -1,8 +1,12 @@
 # Halter fürs Display (statt Drehzahlmesser und Uhr)
 
-Stand 2.1.2027. **Halter und Ring bitte noch nicht drucken:** Die erste Passprobe lag am ausgebauten Kombi (300E, Einheit 124 542 01 16). Das Lochbild stimmt untereinander auf etwa 0,5 mm, alles ist aber rund 3 % zu groß (Faktor 0,970 ± 0,003, aus Fotos mit Zollstock gerechnet). Öffnung also etwa 81,5 statt 84 mm. 
+Stand 2.1.2027. **Bitte nur die Passprobe V3 drucken, Halter und Ring noch nicht.** Am ausgebauten Kombi (300E, Einheit 124 542 01 16) war die erste Passprobe zu groß. Danach wurden Löcher, Blechkante, Nasen und Tiefe aus Fotos mit Zollstock neu bestimmt und alle Teile neu gebaut. Mit dem Messschieber ist noch nichts bestätigt.
 
-**Passprobe V2 ist da** (`passprobe`, 9 g, 27 min): auf 0,970 verkleinert, Löcher und Lampenreihe nach den Fotos neu gesetzt. Von hinten ins leere Gehäuse legen, „V2“ muss lesbar sein. Auf den Fotos des Originalblechs deckt sich die Form, der Maßstab ist erst mit dem Druck bestätigt. Halter, Ring und die große 3MF in `druck/` sind noch die **alte, zu große Fassung**, ebenso Blender-Modell und Bilder.
+**Passprobe V3** (54 min, 19 g, drei Teile):
+
+1. **Platte:** von hinten ins leere Gehäuse legen, „V3“ muss lesbar sein. Sitzen die Nasen oben und unten, treffen alle Löcher? In welche der sechs Hülsen passt die Lampenfassung (innen 9,4 / 9,8 / 10,2 / 10,6 / 10,2 / 9,8 mm)?
+2. **Treppe:** hochkant aufs Originalblech neben das Zifferblatt stellen. Die Stufe, die mit dem Blatt fluchtet, ist `H` (1 = 25,6 mm, dann je 0,5 mehr).
+3. **Keil:** ins Loch vom Uhrknopf stecken, Zahl am Rand ablesen.
 
 ## Dateien
 
@@ -11,17 +15,18 @@ Stand 2.1.2027. **Halter und Ring bitte noch nicht drucken:** Die erste Passprob
 | Blender-Modell mit Einbau-Ablauf | [blender/W124-Halter.blend](blender/W124-Halter.blend) |
 | **Bilderstrecke vom Umbau (16 Bilder)** | [bilder/umbau/](bilder/umbau/), Modell dazu [blender/W124-Umbau.blend](blender/W124-Umbau.blend) |
 | **Animierter Film vom ganzen Umbau** (1:18, ohne Ton) | auf der [Webseite](https://lndr2501.github.io/dialswap/#einbau), in Full HD bei den [Veröffentlichungen](https://github.com/Lndr2501/dialswap/releases) |
-| Zum Drucken (PETG) | [druck/](druck/): `halter` 46 g, `ring` 5 g schwarz, `stopfen` 0,5 g schwarz, `passprobe` 9 g, dazu als Vorschlag `technikbox` 9 g und `technikdeckel` 5 g |
-| Alles in einer Datei für Bambu Studio | [druck/W124-Halter_P2S_eSUN-PETG.3mf](druck/W124-Halter_P2S_eSUN-PETG.3mf): alle sechs Teile auf vier Platten, P2S 0,4 mm und eSUN PETG schwarz eingestellt ([Bild](bilder/bambu_studio.png)) |
-| **Nur die Passprobe V2 für Bambu Studio** | [druck/W124-Passprobe-V2_P2S_eSUN-PETG.3mf](druck/W124-Passprobe-V2_P2S_eSUN-PETG.3mf) |
+| Zum Drucken (PETG) | [druck/](druck/): `halter` 28 g, `ring` 4 g schwarz, `stopfen` 0,5 g schwarz, `passprobe`, `treppe` und `keil` zusammen 19 g, dazu als Vorschlag `technikbox` 9 g und `technikdeckel` 5 g |
+| Alles in einer Datei für Bambu Studio | [druck/W124-Halter_P2S_eSUN-PETG.3mf](druck/W124-Halter_P2S_eSUN-PETG.3mf): alle acht Teile auf vier Platten, P2S 0,4 mm und eSUN PETG schwarz eingestellt ([Bild](bilder/bambu_studio.png)) |
+| **Nur die Passprobe V3 für Bambu Studio** | [druck/W124-Passprobe-V3_P2S_eSUN-PETG.3mf](druck/W124-Passprobe-V3_P2S_eSUN-PETG.3mf) |
 | Papierschablone 1:1 (neuer Maßstab) | [druck/schablone_1zu1.pdf](druck/schablone_1zu1.pdf) |
 | Konstruktion, alle Maße oben | [halter.py](halter.py) |
 
 ## Woher die Maße kommen
 
 - **Fotos:** acht Bilder von drei baugleichen Einheiten (124 542 00/01/06 16, eine mit Stempel 5.87) mit Kameramodell ausgeglichen: `blender/masse_aus_fotos.py`. Restfehler der Lochlagen etwa ±0,5 mm untereinander.
-- **Maßstab:** zuerst an der Öffnung 84 ±2 mm festgemacht, das war 3 % zu groß. Seit 2.1.2027 steht in `halter.py` der Faktor `FOTO = 0.970` (±0,003, am Rand etwa 0,2 mm).
-- **Gegenproben:** Lampenabstand 20,35 mm. Die Lampenfenster auf dem Foto eines eingebauten Kombis liegen auf etwa 1 mm gleich, die Stützen des Zifferblatts treffen von vorne die Nieten von hinten auf 1 mm.
+- **Maßstab:** zuerst an der Öffnung festgemacht, das war zu groß. Seit 2.1.2027 aus dem Zollstock auf den Fotos des Originalblechs: Lampenabstand 20,0 mm, Reihe Loch 1 bis 6 100,0 ±0,5 mm.
+- **Blender-Modell, Bilder und Film** zeigen noch die erste Fassung. Die Prüfung auf Anstoßen lief für die neue Fassung getrennt, gegen ein nachgebautes Gehäuse.
+- **Gegenproben (erste Fassung):** Die Lampenfenster auf dem Foto eines eingebauten Kombis liegen auf etwa 1 mm gleich, die Stützen des Zifferblatts treffen von vorne die Nieten von hinten auf 1 mm.
 - **Display:** Zeichnung und STEP von [Waveshare](https://www.waveshare.com/wiki/ESP32-S3-LCD-2.8C). Beide liegen nicht im Repo. Im Blender-Modell steckt eine vereinfachte eigene Form.
 - **Geraten:** Loch vom Uhrknopf (9 mm). **Nachempfunden:** ganzes Kombi-Gehäuse, weißer Träger, Uhrwerk. Die Prüfung „stößt nirgends an“ gilt deshalb nur gegen dieses nachgebaute Gehäuse.
 
@@ -29,7 +34,7 @@ Stand 2.1.2027. **Halter und Ring bitte noch nicht drucken:** Die erste Passprob
 
 - **Was:** Box 52 × 50 × 14 mm hinten auf dem Halter, zwei Schrauben M2×6 an (0; 29,5) und (0; −27,5). Drin: ESP32-C3, Optokoppler, Klemmen. USB-C bleibt von der Seite erreichbar. Das Kabel zum Display geht durch einen Durchbruch direkt nach vorne, also zuerst das Display anstecken, dann die Box aufschrauben.
 - **Geprüft (nur am Rechner):** stößt nicht an Halter, Originalschrauben und Display-Schrauben, Gegenprobe schlägt an.
-- **Offen:** Sie steht samt Platte 16,5 mm nach hinten, das Original schätzungsweise 7 bis 15 mm. **Platz im Auto prüfen.** Passt es nicht, bleibt die Box weg, der Halter geht auch ohne.
+- **Offen:** Sie steht samt Platte 15,2 mm nach hinten, das Original mit Steckern weiter (aus Fotos). Empfohlen höchstens 20 mm. Der ESP32-C3 passt nur mit gekürzten Stiften. **Platz im Auto prüfen.** Passt es nicht, bleibt die Box weg, der Halter geht auch ohne.
 - **Angenommen:** Größe von Optokoppler-Modul und Wandler. Deckel klemmt nur, Halt nicht erprobt.
 - **Stromweg:** 3-poliger Stecker X4 vom alten Drehzahlmesser (12 V Zündung und Drehzahl) → Sicherung → Wandler → 5 V in die Box → über den 12-poligen Stecker ins Display. Masse kommt **nicht** über X4, sondern von einem braunen Kabel. Belegung stammt aus einer Quelle, vor dem Anschließen messen. Ein Gegenstück zu X4 ist noch nicht gefunden.
 - **Kabelfarben in den Bildern sind Zeichenfarben.** Im Auto laut Schaltplan: 12 V schwarz-rot-violett, Drehzahl grün-gelb, Masse braun.
@@ -40,17 +45,17 @@ Stand 2.1.2027. **Halter und Ring bitte noch nicht drucken:** Die erste Passprob
 1. Schablone auflegen, Abweichung der Löcher G1–G3 und K1–K2 notieren.
 2. Blech bis Vorderseite Zifferblatt (`H`).
 3. Durchmesser der Öffnung und Loch vom Uhrknopf.
-4. Werte in `halter.py`, Block MASSE, eintragen. `SPIEL` danach von 0,7 auf 0,3.
+4. Werte in `halter.py`, Block MASSE, eintragen.
 
 ## Druck
 
-- PETG, 0,2 mm, 4 Wände, 40 % Füllung, Halter mit der glatten Seite aufs Bett, **ohne Stützen**. Größe 133 × 122 × 30 mm.
+- PETG, 0,2 mm, 4 Wände, 40 % Füllung, Halter mit der glatten Seite aufs Bett, **ohne Stützen**. Größe 131 × 119 × 27 mm.
 - **3MF für Bambu Lab P2S + eSUN PETG schwarz** (29.12.2026, gebaut mit [bau_3mf.py](bau_3mf.py) und Bambu Studio 02.09.02.65):
-  - Platten: 1 Passprobe (28 min, 10 g, zuerst drucken), 2 Halter + Stopfen (1:54 h, 41 g), 3 Ring (18 min, 5 g), 4 Technikbox (38 min, 14 g, nur wenn Platz ist).
+  - Platten: 1 Passprobe V3 (54 min, 19 g, zuerst drucken), 2 Halter + Stopfen (1:22 h, 28 g), 3 Ring (16 min, 4 g), 4 Technikbox (38 min, 14 g, nur wenn Platz ist).
   - Düse 260 °C, Bett 80 °C (Textured PEI), Fluss 0,98, höchstens 15 mm³/s, Lüfter 40–70 %, 80 mm/s außen, 140 mm/s innen, Gyroid.
   - Herkunft: Für den P2S gibt es in Bambu Studio kein eSUN-PETG-Profil. Grundlage ist `Generic PETG @BBL P2S`, Temperaturen aus eSUNs Datenblatt V2.0 (Juli 2025, dort Testdruck auf P1S mit 260/80), Fluss und Kühlung aus eSUNs Profil für andere Bambu-Drucker (Zweitquelle 3dhaber.com). Tempo selbst gewählt, unter eSUNs 150 mm/s.
-  - Geprüft: im echten Programm geöffnet, alle Platten ohne Warnung gesliced. Passprobe am 31.12.2026 gedruckt, Lochbild stimmt laut Foto auf 0,4 mm. Am Kombi am 2.1.2027 angelegt: etwa 3 % zu groß, siehe oben. Halter und Ring noch nicht gedruckt. Filament vorher über 8 h bei 60 °C trocknen.
-- Schrauben: 4× M2×6 (Display, von hinten), 3× M2×8 (Ring, schneiden sich selbst ins PETG), dazu die Originalschrauben.
+  - Geprüft: im echten Programm geöffnet, alle Platten ohne Warnung gesliced. Erste Passprobe am 31.12.2026 gedruckt, am 2.1.2027 am Kombi zu groß. V3 noch nicht gedruckt. Halter und Ring noch nicht gedruckt. Filament vorher über 8 h bei 60 °C trocknen.
+- Schrauben: 4× M2×6 (Display, von hinten), 3× M2×8 Senkkopf (Ring, schneiden sich selbst ins PETG), dazu die Originalschrauben.
 - PETG wird ab etwa 75–80 °C weich. Verzieht sich der Halter im Sommer: gleiche Datei in ASA.
 - Die Warnlampen stecken in PETG-Hülsen statt in Blech. Sie dürfen nicht dauernd brennen. Masse übers Blech brauchen sie sehr wahrscheinlich nicht: An den sichtbaren Fassungen eines 300E von 1987 gehen je zwei Kabel. Vor dem Einbau trotzdem jede Lampe prüfen.
 

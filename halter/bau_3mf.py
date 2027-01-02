@@ -1,5 +1,5 @@
 """Baut druck/W124-Halter_P2S_eSUN-PETG.3mf (Bambu Studio): vier Druckplatten, Profil P2S 0,4 mm, eSUN PETG schwarz, und slicet zur Probe.
-Aufruf: python3 bau_3mf.py ORDNER_BAMBU_STUDIO(squashfs-root) ARBEITSORDNER [probe]   (probe: nur die Passprobe -> druck/W124-Passprobe-V2_P2S_eSUN-PETG.3mf)"""
+Aufruf: python3 bau_3mf.py ORDNER_BAMBU_STUDIO(squashfs-root) ARBEITSORDNER [probe]   (probe: nur die Passprobe -> druck/W124-Passprobe-V3_P2S_eSUN-PETG.3mf)"""
 import json, os, subprocess, sys, zipfile
 HIER = os.path.dirname(os.path.abspath(__file__)); APP, T = map(os.path.abspath, sys.argv[1:3]); P = APP + "/resources/profiles/BBL"
 ANDERS = {}; EIN = {}
@@ -26,8 +26,8 @@ fertig("filament", "Generic PETG @BBL P2S", "eSUN PETG Black @BBL P2S", dict(fil
        filament_max_volumetric_speed=15, filament_density=1.27, fan_max_speed=70, overhang_fan_speed=50, overhang_fan_threshold="25%", slow_down_layer_time=8, slow_down_min_speed=10, **bett))
 pl = lambda name, *t: dict(plate_name=name, need_arrange=True, plate_params={"curr_bed_type": "Textured PEI Plate"}, objects=[dict(path=f"{HIER}/druck/{n}.stl", count=1, filaments=[1], assemble_index=[0], pos_x=[128.0], pos_y=[128.0], pos_z=[0.0]) for n in t])
 PROBE = sys.argv[3:] == ["probe"]
-json.dump(dict(plates=[pl("Passprobe V2", "passprobe")] if PROBE else [pl("1 ZUERST - Passprobe", "passprobe"), pl("2 Halter + Stopfen", "halter", "stopfen"), pl("3 Ring", "ring"), pl("4 Technikbox (nur wenn Platz ist)", "technikbox", "technikdeckel")]), open(T + "/platten.json", "w"), indent=1)
-ziel = "W124-Passprobe-V2_P2S_eSUN-PETG.3mf" if PROBE else "W124-Halter_P2S_eSUN-PETG.3mf"
+json.dump(dict(plates=[pl("Passprobe V3", "passprobe", "treppe", "keil")] if PROBE else [pl("1 ZUERST - Passprobe V3", "passprobe", "treppe", "keil"), pl("2 Halter + Stopfen", "halter", "stopfen"), pl("3 Ring", "ring"), pl("4 Technikbox (nur wenn Platz ist)", "technikbox", "technikdeckel")]), open(T + "/platten.json", "w"), indent=1)
+ziel = "W124-Passprobe-V3_P2S_eSUN-PETG.3mf" if PROBE else "W124-Halter_P2S_eSUN-PETG.3mf"
 def studio(*mehr):
     # xvfb-run: ohne Bildschirm gibt es sonst keine Vorschaubilder
     r = subprocess.run(["xvfb-run", "-a", APP + "/bin/bambu-studio", "--debug", "2", "--datadir", T + "/data", "--outputdir", T, *mehr], capture_output=True, text=True, env=dict(os.environ, LD_LIBRARY_PATH=APP + "/bin", LIBGL_ALWAYS_SOFTWARE="1"))

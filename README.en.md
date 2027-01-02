@@ -16,7 +16,7 @@ As of 2 January 2027. **None of this has been in a car yet.**
 |---|---|
 | Software | done except for the tyre sensors, runs unmodified on the [virtual test bench](emulator/README.md) |
 | Real boards | sensor box runs on an ESP32-C3 with two temperature sensors, the display has not arrived yet |
-| Printed bracket | the first test plate was about 3 % too large on a removed cluster. A corrected [test plate V2](halter/README.md) is ready but not printed yet. **Please do not print the bracket yet** |
+| Printed bracket | the first test plate was about 3 % too large on a removed cluster. All parts have been rebuilt, [test plate V3](halter/README.md) is waiting to be printed. **Please do not print the bracket yet** |
 | In the car | open |
 
 ## What it does
