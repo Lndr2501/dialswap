@@ -1,6 +1,8 @@
 # Halter fürs Display (statt Drehzahlmesser und Uhr)
 
-Stand 2.1.2027. **Bitte noch nicht drucken:** Die Passprobe lag am ausgebauten Kombi (300E, Einheit 124 542 01 16). Das Lochbild stimmt untereinander auf etwa 0,5 mm, alles ist aber rund 3 % zu groß (Faktor 0,970 ± 0,003, aus Fotos mit Zollstock gerechnet). Öffnung also etwa 81,5 statt 84 mm. Korrigierte Dateien folgen, sobald drei Maße mit dem Messwerkzeug bestätigt sind.
+Stand 2.1.2027. **Halter und Ring bitte noch nicht drucken:** Die erste Passprobe lag am ausgebauten Kombi (300E, Einheit 124 542 01 16). Das Lochbild stimmt untereinander auf etwa 0,5 mm, alles ist aber rund 3 % zu groß (Faktor 0,970 ± 0,003, aus Fotos mit Zollstock gerechnet). Öffnung also etwa 81,5 statt 84 mm. 
+
+**Passprobe V2 ist da** (`passprobe`, 9 g, 27 min): auf 0,970 verkleinert, Löcher und Lampenreihe nach den Fotos neu gesetzt. Von hinten ins leere Gehäuse legen, „V2“ muss lesbar sein. Auf den Fotos des Originalblechs deckt sich die Form, der Maßstab ist erst mit dem Druck bestätigt. Halter, Ring und die große 3MF in `druck/` sind noch die **alte, zu große Fassung**, ebenso Blender-Modell und Bilder.
 
 ## Dateien
 
@@ -9,15 +11,16 @@ Stand 2.1.2027. **Bitte noch nicht drucken:** Die Passprobe lag am ausgebauten K
 | Blender-Modell mit Einbau-Ablauf | [blender/W124-Halter.blend](blender/W124-Halter.blend) |
 | **Bilderstrecke vom Umbau (16 Bilder)** | [bilder/umbau/](bilder/umbau/), Modell dazu [blender/W124-Umbau.blend](blender/W124-Umbau.blend) |
 | **Animierter Film vom ganzen Umbau** (1:18, ohne Ton) | auf der [Webseite](https://lndr2501.github.io/dialswap/#einbau), in Full HD bei den [Veröffentlichungen](https://github.com/Lndr2501/dialswap/releases) |
-| Zum Drucken (PETG) | [druck/](druck/): `halter` 46 g, `ring` 5 g schwarz, `stopfen` 0,5 g schwarz, `passprobe` 10 g, dazu als Vorschlag `technikbox` 9 g und `technikdeckel` 5 g |
+| Zum Drucken (PETG) | [druck/](druck/): `halter` 46 g, `ring` 5 g schwarz, `stopfen` 0,5 g schwarz, `passprobe` 9 g, dazu als Vorschlag `technikbox` 9 g und `technikdeckel` 5 g |
 | Alles in einer Datei für Bambu Studio | [druck/W124-Halter_P2S_eSUN-PETG.3mf](druck/W124-Halter_P2S_eSUN-PETG.3mf): alle sechs Teile auf vier Platten, P2S 0,4 mm und eSUN PETG schwarz eingestellt ([Bild](bilder/bambu_studio.png)) |
-| Papierschablone 1:1 | [druck/schablone_1zu1.pdf](druck/schablone_1zu1.pdf) |
+| **Nur die Passprobe V2 für Bambu Studio** | [druck/W124-Passprobe-V2_P2S_eSUN-PETG.3mf](druck/W124-Passprobe-V2_P2S_eSUN-PETG.3mf) |
+| Papierschablone 1:1 (neuer Maßstab) | [druck/schablone_1zu1.pdf](druck/schablone_1zu1.pdf) |
 | Konstruktion, alle Maße oben | [halter.py](halter.py) |
 
 ## Woher die Maße kommen
 
 - **Fotos:** acht Bilder von drei baugleichen Einheiten (124 542 00/01/06 16, eine mit Stempel 5.87) mit Kameramodell ausgeglichen: `blender/masse_aus_fotos.py`. Restfehler der Lochlagen etwa ±0,5 mm untereinander.
-- **Maßstab:** hängt an der Öffnung 84 ±2 mm. Stimmt die nicht, wächst oder schrumpft alles im selben Verhältnis (2 mm = 2,4 %, am Rand etwa 1,7 mm).
+- **Maßstab:** zuerst an der Öffnung 84 ±2 mm festgemacht, das war 3 % zu groß. Seit 2.1.2027 steht in `halter.py` der Faktor `FOTO = 0.970` (±0,003, am Rand etwa 0,2 mm).
 - **Gegenproben:** Lampenabstand 20,35 mm. Die Lampenfenster auf dem Foto eines eingebauten Kombis liegen auf etwa 1 mm gleich, die Stützen des Zifferblatts treffen von vorne die Nieten von hinten auf 1 mm.
 - **Display:** Zeichnung und STEP von [Waveshare](https://www.waveshare.com/wiki/ESP32-S3-LCD-2.8C). Beide liegen nicht im Repo. Im Blender-Modell steckt eine vereinfachte eigene Form.
 - **Geraten:** Loch vom Uhrknopf (9 mm). **Nachempfunden:** ganzes Kombi-Gehäuse, weißer Träger, Uhrwerk. Die Prüfung „stößt nirgends an“ gilt deshalb nur gegen dieses nachgebaute Gehäuse.

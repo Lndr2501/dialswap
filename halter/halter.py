@@ -2,29 +2,32 @@
 Ersetzt das Blech der Einheit 124 542 xx 16. Von vorne gesehen: x rechts, y oben, z zum Fahrer.
 Null = Mitte der rechten Öffnung, z=0 = Vorderseite des Originalblechs (liegt an den Schraubdomen an).
 
-HERKUNFT: Lage von Löchern, Hülsen, Umriss, Höhe: aus 8 Fotos gerechnet (blender/masse_aus_fotos.py), Fehler etwa ±1 mm,
-der Maßstab hängt an der Öffnung 84 ±2 mm. Display: Zeichnung und STEP von Waveshare.
-NACH DEM AUSBAU: Werte unten im Block MASSE ersetzen, neu laufen lassen.
-Aufruf: python halter.py [AUSGABEORDNER]   -> STL + STEP zum Drucken, dazu Prüfung auf Überschneidungen
+HERKUNFT: Umriss, Stützen, Höhe: aus 8 Fotos gerechnet (blender/masse_aus_fotos.py). Die erste Passprobe lag am 2.1.2027 am
+ausgebauten Kombi und war 3 % zu groß, daher FOTO = 0,970 (±0,003). Löcher und Lampenreihe: aus 9 Fotos mit aufgelegter
+Passprobe neu gerechnet, schon in echten mm. Noch nicht mit dem Messschieber bestätigt. Display: Zeichnung und STEP von Waveshare.
+Aufruf: python halter.py [AUSGABEORDNER [TEIL ...]]   -> STL + STEP zum Drucken, dazu Prüfung auf Überschneidungen
 """
 import sys, os, math
 from build123d import *
 
 # ---------------- MASSE ----------------
-H = 28.5            # Zifferblatt über Blech (Fotos, ±1)  <- wichtigstes Maß, mit dem Messschieber prüfen
-LAMPEN = [(50.1 - 20.35 * i, -54.8) for i in range(6)]                       # Fotos
-GROSS = [(53.4, 12.6), (63.5, -43.4), (-41.8, -45.4)]                        # Fotos, original etwa 4,8 mm
-KLEIN = [(-48.3, 26.9), (-9.9, 49.3)]                                        # Fotos, original etwa 3,6 mm
-STUETZEN = [(0.0, 48.4), (44.3, -19.7), (-44.3, -19.7)]                      # Fotos, halten den Ring (dritte frei gewählt)
+FOTO = 0.970        # Maßstab der alten Fotomaße, siehe oben
+mm = lambda *w: tuple(round(v * FOTO, 2) for v in w)
+H = mm(28.5)[0]     # Zifferblatt über Blech (Fotos, ±1)  <- wichtigstes Maß, mit dem Messschieber prüfen
+LAMPEN = [(48.60 - 19.79 * i, -52.89 - 0.107 * i) for i in range(6)]         # Fotos 2.1.2027, Reihe steht 0,3 Grad schräg
+GROSS = [(51.77, 12.04), (61.85, -42.04), (-40.21, -43.97)]                  # Fotos 2.1.2027, original etwa 4,8 mm
+KLEIN = [(-47.01, 26.25), (-9.25, 47.70)]                                    # Fotos 2.1.2027, original etwa 3,6 mm
+STUETZEN = [mm(0.0, 48.4), mm(44.3, -19.7), mm(-44.3, -19.7)]                # Fotos, halten den Ring (dritte frei gewählt)
 DISPLAY = [(-18.0, -27.49), (18.0, -27.49), (-29.5, 13.18), (29.5, 13.18)]   # Waveshare
 DISPLAY_T = 8.25    # Waveshare, Glas bis Gewindebuchse
-HUELSE_INNEN, HUELSE_H = 10.4, 9.7                                           # Fotos
+HUELSE_INNEN, HUELSE_H = mm(10.4, 9.7)                                         # Fotos
 UMRISS = [(-61.6, -64.2), (-61.6, -35.8), (-58.8, -31.9), (-55, -25), (-52, -16.9), (-50.4, -8.8), (-50, 0), (-50.5, 10), (-52, 18.8),
           (-55.2, 27.6), (-53.8, 28.6), (-35, 34.4), (-20.6, 38.5), (-16.9, 41.2), (-14.4, 45), (-13, 50), (-12.8, 56.4), (-11.6, 57.4), (-6.2, 57.3),
           (-2.8, 56.2), (2.2, 54.5), (10, 50.2), (22.5, 43.8), (30.2, 43.7), (39, 36), (39.8, 32.2), (63.2, 13.6), (66, 8.8),
           (68.8, -5), (71, -20), (71.7, -31.2), (71, -42.5), (68.8, -56.2), (67.5, -61.2), (63, -64.2)]
-KERBE = (0.0, -64.2, 5.2, 4.6)   # Nase am Gehäuse unten: Mitte x, y, Breite, Gesamthöhe
-KNOPF = (-50.0, -35.0)           # Uhrknopf in der Scheibe, Fotos ±3
+UMRISS = [mm(*p) for p in UMRISS]
+KERBE = mm(0.0, -64.2, 5.2, 4.6)  # Nase am Gehäuse unten: Mitte x, y, Breite, Gesamthöhe
+KNOPF = mm(-50.0, -35.0)         # Uhrknopf in der Scheibe, Fotos ±3
 KNOPF_LOCH = 9.0                 # geraten, nachmessen
 TECHNIK = [(0.0, 29.5), (0.0, -27.5)]   # zwei Schrauben M2x6 für die Technikbox hinten auf dem Halter
 # ---------------- DRUCK (PETG) ----------------
@@ -143,6 +146,7 @@ def bau_probe():
     k -= loch(LAMPEN, HUELSE_INNEN / 2, -1, 1); k -= loch(GROSS, 2.4 + SPIEL / 2, -1, 1); k -= loch(KLEIN, 1.8 + SPIEL / 2, -1, 1)
     k -= loch(STUETZEN, 1.2, -1, 1)
     w = make_face(Polyline(*FENSTER, close=True)); k -= Pos(0, 0, -1) * extrude(fillet(w.vertices(), 4), 2)
+    k -= Pos(-38, -5, -1) * extrude(mirror(Text("V2", 12, font_style=FontStyle.BOLD), about=Plane.YZ), 2)   # lesbar von hinten = liegt richtig herum
     return k
 
 
@@ -157,7 +161,9 @@ if __name__ == "__main__":
     aus = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "druck")
     os.makedirs(aus, exist_ok=True)
     teile = dict(halter=bau_halter(), ring=bau_ring(), stopfen=bau_stopfen(), passprobe=bau_probe(), technikbox=bau_box(), technikdeckel=bau_deckel())
+    nur = sys.argv[2:] or list(teile)
     for n, t in teile.items():
+        if n not in nur: continue
         so = t.solids(); b = t.bounding_box().size
         print(f"{n:10} {b.X:6.1f} x {b.Y:6.1f} x {b.Z:5.1f} mm  {t.volume/1000:5.1f} cm3 = {t.volume/1000*1.27:4.1f} g PETG  Körper {len(so)}  gültig {all(s.is_valid for s in so)}")
         assert len(so) == 1
