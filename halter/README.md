@@ -49,7 +49,7 @@ Stand 2.1.2027. **Bitte noch nicht drucken:** Die Passprobe lag am ausgebauten K
   - Geprüft: im echten Programm geöffnet, alle Platten ohne Warnung gesliced. Passprobe am 31.12.2026 gedruckt, Lochbild stimmt laut Foto auf 0,4 mm. Am Kombi am 2.1.2027 angelegt: etwa 3 % zu groß, siehe oben. Halter und Ring noch nicht gedruckt. Filament vorher über 8 h bei 60 °C trocknen.
 - Schrauben: 4× M2×6 (Display, von hinten), 3× M2×8 (Ring, schneiden sich selbst ins PETG), dazu die Originalschrauben.
 - PETG wird ab etwa 75–80 °C weich. Verzieht sich der Halter im Sommer: gleiche Datei in ASA.
-- Die Warnlampen stecken in PETG-Hülsen statt in Blech. Sie dürfen nicht dauernd brennen. Vor dem Einbau prüfen, ob eine Lampe oder ein anderes Teil Masse übers Blech bekommt.
+- Die Warnlampen stecken in PETG-Hülsen statt in Blech. Sie dürfen nicht dauernd brennen. Masse übers Blech brauchen sie sehr wahrscheinlich nicht: An den sichtbaren Fassungen eines 300E von 1987 gehen je zwei Kabel. Vor dem Einbau trotzdem jede Lampe prüfen.
 
 ## Neu bauen
 

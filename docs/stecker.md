@@ -1,19 +1,20 @@
 # Stecker und Signale am Kombi
 
-Zusammengetragen aus Schaltplänen und Foren, **elektrisch ist nichts davon an einem eigenen Auto gemessen**. Vor dem Anschließen immer nachmessen. Der W124 wurde lange gebaut, die Belegung kann bei dir abweichen.
+Zusammengetragen aus Schaltplänen, Foren und dem ausgebauten Kombi eines 300E von 1987. **Elektrisch ist nichts davon gemessen**, Farben und Teilenummern sind abgelesen. Vor dem Anschließen immer nachmessen. Der W124 wurde lange gebaut, die Belegung kann bei dir abweichen.
 
 ## 3-poliger Stecker hinter dem Drehzahlmesser (X4)
 
-| Pin | Belegung | Farbe laut Schaltplan |
+| Pin | Belegung | Farbe (Schaltplan und 300E von 1987) |
 |---|---|---|
-| 1 | TD, das Drehzahlsignal | grün-gelb |
+| 1 | TD, das Drehzahlsignal | grün mit dünnem gelbem Streifen |
 | 2 | frei | |
-| 3 | 12 V bei Zündung an (Klemme 15) | schwarz-rot-violett |
+| 3 | 12 V bei Zündung an (Klemme 15) | schwarz mit rotem Streifen und violetten Ringen |
 
 Am ausgebauten Instrument (124 542 01 16) ist neben dem einen äußeren Stift „TD“ eingeprägt, neben dem anderen „+“, der mittlere Platz hat keinen langen Stift. Das passt zur Tabelle. Dazu drei Quellen: ein US-Schaltplan von 1987, ein [Beitrag bei PeachParts](http://www.peachparts.com/shopforum/diesel-discussion/292498-how-do-i-test-tach-w124.html) und einer im [W124-Board](https://www.w124-board.de/sonstiges-technik-f150/uhr-gegen-drehzahlmesser-tauschen-t87784/p1.html). Die beiden Beiträge kennen wir nur aus Suchauszügen.
 
 - **Masse kommt nicht über diesen Stecker.** Nimm ein braunes Kabel.
-- **Gegenstück gesucht.** Eine Teilenummer haben wir nicht gefunden. A 013 545 12 28 ist wahrscheinlich dieselbe Seite wie am Auto, nicht das Gegenstück.
+- **Stecker am Kabelbaum:** Teilenummer 012 545 83 28, daneben LK 33155. Er hat runde Buchsen, zwei sind bestückt, die mittlere ist leer.
+- **Gegenstück gesucht.** Es braucht runde Stifte. 012 545 83 28 ist die Seite, die schon im Auto steckt, also nicht bestellen. A 013 545 12 28 ist wahrscheinlich ebenfalls ein Gehäuse für Buchsen.
 
 ## Drehzahlsignal TD
 
@@ -24,8 +25,8 @@ Am ausgebauten Instrument (124 542 01 16) ist neben dem einen äußeren Stift �
 
 ## Uhr
 
-Die Uhr hängt an einem eigenen Kabel mit dauerhaft 12 V. DialSwap braucht es nicht und holt die Zeit vom GPS. Das Kabel gut isolieren.
+Die Uhr hängt an einem eigenen Kabel mit einem einzelnen Flachstecker, am Blech steht „+12V“. Darauf liegen laut Schaltplan dauerhaft 12 V. DialSwap braucht es nicht und holt die Zeit vom GPS. Das Kabel gut isolieren.
 
 ## Warnlampen
 
-Unten auf demselben Blech sitzen sechs Fassungen für Warnlampen. Der gedruckte Halter hat dafür Hülsen an denselben Stellen. Offen ist, ob eine Lampe ihre Masse über das Metallblech bekommt. Das vor dem Einbau prüfen, denn Kunststoff leitet nicht.
+Unten auf demselben Blech sitzen sechs Fassungen für Warnlampen. Der gedruckte Halter hat dafür Hülsen an denselben Stellen. Kunststoff leitet nicht, eine Lampe mit Masse über das Blech bliebe also dunkel. Am 300E von 1987 gehen an den sichtbaren Fassungen je zwei Kabel, die Masse kommt dort also sehr wahrscheinlich über das Kabel. Vor dem Einbau trotzdem jede Lampe prüfen. Die Kabel tragen Nummern, beim Abziehen mitfotografieren.
