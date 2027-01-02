@@ -6,7 +6,7 @@ Stand 2.1.2027. **Bitte nur die Passprobe V3 drucken, Halter und Ring noch nicht
 
 1. **Platte:** von hinten ins leere Gehäuse legen, „V3“ muss lesbar sein. Sitzen die Nasen oben und unten, treffen alle Löcher? In welche der sechs Hülsen passt die Lampenfassung (innen 9,4 / 9,8 / 10,2 / 10,6 / 10,2 / 9,8 mm)?
 2. **Treppe:** hochkant aufs Originalblech neben das Zifferblatt stellen. Die Stufe, die mit dem Blatt fluchtet, ist `H` (1 = 25,6 mm, dann je 0,5 mehr).
-3. **Keil:** ins Loch vom Uhrknopf stecken, Zahl am Rand ablesen.
+3. **Keil:** ins Loch vom Uhrknopf und in ein Lampenloch am Originalblech stecken, jeweils die Zahl am Rand ablesen. Das Lampenloch gibt die Hülsenweite auch dann, wenn keine Lampenfassung zur Hand ist (erwartet etwa 10).
 
 ## Dateien
 
